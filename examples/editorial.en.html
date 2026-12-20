@@ -1,0 +1,47 @@
+<figure>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" width="600" height="180"
+       role="img" aria-labelledby="trend-title" aria-describedby="trend-desc">
+    <title id="trend-title">Three observations</title>
+    <desc id="trend-desc">Values rise from two to five and then fall to three.</desc>
+    <path d="M50 120 L300 30 L550 90" stroke="#22614c" stroke-width="4" fill="none"/>
+    <g fill="#202c28" font-size="20" text-anchor="middle">
+      <text x="50" y="150">2</text><text x="300" y="22">5</text><text x="550" y="120">3</text>
+    </g>
+  </svg>
+  <figcaption>Figure 1. A small sample for practicing the mean.</figcaption>
+</figure>
+
+<details class="post-toc">
+  <summary>In this article</summary>
+  <a href="#practice">Practice</a> · <a href="#sources">Sources</a>
+</details>
+<aside class="balaio-info"><strong>Context</strong><p>Each point has the same weight.</p></aside>
+<aside class="balaio-tip"><strong>Tip</strong><p>Check the sum before dividing.</p></aside>
+<aside class="balaio-warning"><strong>Caution</strong><p>A missing value is different from zero.</p></aside>
+<aside class="balaio-note"><strong>Did you know?</strong><p>Changing the order leaves the mean unchanged.</p></aside>
+
+<h2 id="practice">Practice</h2>
+<section class="balaio-exercise" aria-labelledby="task">
+  <h3 id="task">Exercise</h3><p>Find the mean of the three values.</p>
+  <details class="balaio-solution">
+    <summary>Show solution</summary>
+    <p>Divide the sum by the count.<sup><a id="ref-1" href="#note-1" role="doc-noteref">1</a></sup></p>
+    <pre tabindex="0"><code class="language-python">values = [2, 5, 3]
+print(sum(values) / len(values))</code></pre>
+    <pre class="balaio-output"><samp>3.3333333333333335</samp></pre>
+  </details>
+</section>
+
+<h2 id="sources">Sources</h2>
+<p class="balaio-reference"><cite>Figure 1</cite>. Example data in this article.</p>
+<p class="balaio-download"><a href="sample.csv" download>Download the sample (CSV)</a></p>
+<p class="balaio-book">Further reading · <a href="book.html"><cite>Study guide</cite></a></p>
+<p class="balaio-video"><a href="lesson.html">Video lesson and transcript</a></p>
+<ol class="footnotes" role="doc-endnotes">
+  <li id="note-1">Here the count is three. <a href="#ref-1" role="doc-backlink" aria-label="Back to note 1">↩</a></li>
+</ol>
+<nav class="collection-nav" aria-label="Chapters">
+  <a rel="prev" href="previous.html">Previous chapter</a>
+  <a href="book.html">Contents</a>
+  <a rel="next" href="next.html">Next chapter</a>
+</nav>
