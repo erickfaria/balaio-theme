@@ -36,6 +36,11 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Build local preview
         run: python scripts/build_preview.py
+      - name: Check mobile reading, keyboard and no-script fallbacks
+        run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+          python scripts/check_reading.py
       - name: Build clean install package
         run: python scripts/build_release.py --output /tmp/balaio-release
       - name: Check whitespace
