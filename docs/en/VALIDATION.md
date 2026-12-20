@@ -6,7 +6,7 @@
 
 ### Public baseline
 
-The live Portuguese installation identified itself as 0.2.0-rc.18. HTTP checks returned 200 for home, search, the December archive, Contact, four individual posts and a mobile article variant. The sampled mobile canonical matched desktop. Native OG title, URL and description were present. Contact supplied a head description. The four posts used body Microdata for description and datePublished but lacked an individual head description. One post included an 1180px-wide WebP and Blogger produced a proxy OG URL. Its resize parameters do not prove the original meets Discover recommendations.
+At the time of the audit, [Balaio Científico](https://www.balaiocientifico.com/) identified itself as 0.2.0-rc.18. HTTP checks returned 200 for home, search, the December archive, Contact, four individual posts and a mobile article variant. The sampled mobile canonical matched desktop. Native OG title, URL and description were present. Contact supplied a head description. The four posts used body Microdata for description and datePublished but lacked an individual head description. One post included an 1180px-wide WebP and Blogger produced a proxy OG URL. Its resize parameters do not prove the original meets Discover recommendations.
 
 ### Candidate checks
 

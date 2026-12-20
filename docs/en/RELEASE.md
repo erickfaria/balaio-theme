@@ -4,7 +4,7 @@
 
 **v0.3.0-rc.1** is for test blogs. Back up the XML and record Layout, robots and Analytics settings. Compare [native metadata](SEO.md), [covers](DISCOVER.md) and a [technical article](EDITORIAL.md) on desktop and mobile. Widget IDs and the conditional Analytics include are preserved.
 
-Download the XML from [PR #28](https://github.com/erickfaria/balaio-theme/pull/28) or use the install artifact of a successful Actions run. Artifacts expire after 14 days. Rebuild from the same commit using the instructions below. [Validation](VALIDATION.md) · [Previous release](https://github.com/erickfaria/balaio-theme/releases/tag/v0.2.0-rc.18)
+Download the XML from [v0.3.0-rc.1](https://github.com/erickfaria/balaio-theme/releases/tag/v0.3.0-rc.1) or use the install artifact of a successful Actions run. Artifacts expire after 14 days. Rebuild from the same commit using the instructions below. [Validation](VALIDATION.md) · [Previous release](https://github.com/erickfaria/balaio-theme/releases/tag/v0.2.0-rc.18)
 
 ## Other features
 

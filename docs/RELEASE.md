@@ -4,7 +4,7 @@
 
 **v0.3.0-rc.1** é para blogs de teste. Salve o XML atual e registre Layout, regras de robôs e Analytics. Compare [metadados nativos](SEO.md), [capas](DISCOVER.md) e um [artigo técnico](EDITORIAL.md) no computador e no celular. Os IDs dos gadgets e a inclusão condicional do Analytics foram preservados.
 
-Baixe o XML do [PR #28](https://github.com/erickfaria/balaio-theme/pull/28) ou o pacote de instalação de uma execução bem-sucedida do Actions. Os artefatos expiram em 14 dias. Para recriar o pacote, use o mesmo commit e as instruções abaixo. [Validação](VALIDATION.md) · [Versão anterior](https://github.com/erickfaria/balaio-theme/releases/tag/v0.2.0-rc.18)
+Baixe o XML da [v0.3.0-rc.1](https://github.com/erickfaria/balaio-theme/releases/tag/v0.3.0-rc.1) ou o pacote de instalação de uma execução bem-sucedida do Actions. Os artefatos expiram em 14 dias. Para recriar o pacote, use o mesmo commit e as instruções abaixo. [Validação](VALIDATION.md) · [Versão anterior](https://github.com/erickfaria/balaio-theme/releases/tag/v0.2.0-rc.18)
 
 ## Outros recursos
 

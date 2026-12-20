@@ -6,7 +6,7 @@
 
 ### Referência pública
 
-A instalação pública em português exibia 0.2.0-rc.18. A home, busca, arquivo de dezembro, Contato, quatro artigos e uma variante móvel de artigo retornaram HTTP 200. A canonical móvel coincidiu com a de computador. O OG nativo trouxe título, URL e descrição. Contato tinha descrição no cabeçalho. Os quatro artigos tinham descrição e datePublished em Microdata no corpo, sem descrição individual no cabeçalho. Um deles continha WebP de 1180 px de largura e o Blogger gerou uma URL OG por proxy. Os parâmetros da URL não provam que o original atende ao Discover.
+Na data da auditoria, o [Balaio Científico](https://www.balaiocientifico.com/) exibia 0.2.0-rc.18. A home, busca, arquivo de dezembro, Contato, quatro artigos e uma variante móvel de artigo retornaram HTTP 200. A canonical móvel coincidiu com a de computador. O OG nativo trouxe título, URL e descrição. Contato tinha descrição no cabeçalho. Os quatro artigos tinham descrição e datePublished em Microdata no corpo, sem descrição individual no cabeçalho. Um deles continha WebP de 1180 px de largura e o Blogger gerou uma URL OG por proxy. Os parâmetros da URL não provam que o original atende ao Discover.
 
 ### Testes da candidata
 

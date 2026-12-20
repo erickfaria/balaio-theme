@@ -1,18 +1,20 @@
 # Balaio — Free minimal Blogger theme
 
-> **Test candidate v0.3.0-rc.1** · [Validation record](docs/en/VALIDATION.md) · [Upgrade and rollback](docs/en/RELEASE.md)
+> **[Release candidate v0.3.0-rc.1](https://github.com/erickfaria/balaio-theme/releases/tag/v0.3.0-rc.1)** · [Validation record](docs/en/VALIDATION.md) · [Upgrade and rollback](docs/en/RELEASE.md)
 
 **[English](README.md) · [Português brasileiro](README.pt-BR.md)**
 
-[Discover and covers](docs/en/DISCOVER.md) · [SVG, code and editorial components](docs/en/EDITORIAL.md) · [Accessibility](docs/en/ACCESSIBILITY.md) · [SEO and Blogger limits](docs/en/SEO.md)
+See Balaio in use on **[Balaio Científico](https://www.balaiocientifico.com/)**, a Brazilian science blog. Explore a [step-by-step Jamovi tutorial with code and a table](https://www.balaiocientifico.com/2026/12/anova-fatorial-no-jamovi-entender.html) or see how [a single data point changes a regression line](https://www.balaiocientifico.com/2026/12/correlacao-de-pearson-e-regressao.html). Both articles are in Portuguese. The live blog updates independently of GitHub releases.
 
 A **free Blogger XML template**: minimal, responsive, open source and easy to customize. Original editorial design with pastel green and sand, readable typography and a technical SEO foundation for personal blogs and science communication.
 
+[Discover and covers](docs/en/DISCOVER.md) · [SVG, code and editorial components](docs/en/EDITORIAL.md) · [Accessibility](docs/en/ACCESSIBILITY.md) · [SEO and Blogger limits](docs/en/SEO.md)
+
 **MIT licensed.** Use, modify and redistribute it, including for commercial projects. Keep the copyright and license notices with copies or substantial portions of the code. No visible site credit or paid permission is required by MIT. The software is provided without warranty. [Read the license](LICENSE) · [MIT explained by OSI](https://opensource.org/license/mit).
 
-> [Portuguese XML](theme/balaio.xml) · [English XML](theme/balaio.en.xml) · [PR #28](https://github.com/erickfaria/balaio-theme/pull/28)
+> [Portuguese XML](https://raw.githubusercontent.com/erickfaria/balaio-theme/v0.3.0-rc.1/theme/balaio.xml) · [English XML](https://raw.githubusercontent.com/erickfaria/balaio-theme/v0.3.0-rc.1/theme/balaio.en.xml) · [PR #28](https://github.com/erickfaria/balaio-theme/pull/28)
 >
-> [v0.2.0-rc.18](https://github.com/erickfaria/balaio-theme/releases/tag/v0.2.0-rc.18) · Confirmed on the public Portuguese blog.
+> [About Balaio Científico](https://www.balaiocientifico.com/p/sobre-o-balaio-cientifico.html) · [Previous candidate v0.2.0-rc.18](https://github.com/erickfaria/balaio-theme/releases/tag/v0.2.0-rc.18)
 
 **GitHub Actions is enabled.** Pull requests, pushes to main and version tags validate the theme and build downloadable XML, install ZIP, checksums and preview artifacts. Local checks remain available. [Maintenance policy](https://github.com/erickfaria/balaio-theme/blob/main/MAINTAINERS.md).
 
@@ -29,7 +31,7 @@ Set your Blogger blog language to match your chosen interface. Post content is y
 
 No build tools are needed to install the theme.
 
-1. Open the candidate XML above and choose **Download raw file**. No ZIP extraction or build is required.
+1. Save the XML for your language using the download links above. No ZIP extraction or build is required.
 2. Choose a **test blog** in Blogger. Back up the current theme from **Theme → menu → Back up**.
 3. Open **Theme → menu → Edit HTML**. Replace the editor contents with the entire selected XML file, then save.
 4. Configure your title, description and language in **Settings**.
