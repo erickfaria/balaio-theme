@@ -7,6 +7,29 @@
     <meta content='width=device-width, initial-scale=1' name='viewport'/>
     <title><b:if cond='(data:blog.pageType == "item" or data:blog.pageType == "static_page") and data:blog.pageName and data:blog.title'><data:blog.pageName/> | <data:blog.title/><b:else/><data:blog.pageTitle/></b:if></title>
     <b:include data='blog' name='all-head-content'/>
+    <!-- Blogger owns canonical, description, robots policy and OG title, URL, description and image. -->
+    <b:if cond='data:blog.title'><meta expr:content='data:blog.title' property='og:site_name'/></b:if>
+    <b:if cond='data:blog.locale.language and data:blog.locale.country'>
+      <meta expr:content='data:blog.locale.language + "_" + data:blog.locale.country' property='og:locale'/>
+    </b:if>
+    <meta expr:content='data:blog.pageType == "item" ? "article" : "website"' property='og:type'/>
+    <b:if cond='data:blog.pageType == "item" and not data:blog.isPrivateBlog'>
+      <!-- Remove this one tag to leave the default preview size unchanged. -->
+      <meta content='max-image-preview:large' name='robots'/>
+    </b:if>
+    <b:if cond='data:blog.pageType == "item" or data:blog.pageType == "static_page"'>
+      <b:if cond='data:blog.pageName'><meta expr:content='data:blog.pageName' name='twitter:title'/></b:if>
+      <b:if cond='data:blog.metaDescription'>
+        <meta expr:content='data:blog.metaDescription' name='twitter:description'/>
+      </b:if>
+      <!-- Use Blogger's resolved cover. Never request a larger derivative or a site-wide logo. -->
+      <b:if cond='data:view.featuredImage and not data:view.featuredImage.isYoutube and not (data:blog.postImageUrl contains ".svg")'>
+        <meta content='summary_large_image' name='twitter:card'/>
+        <meta expr:content='data:view.featuredImage' name='twitter:image'/>
+      <b:else/>
+        <meta content='summary' name='twitter:card'/>
+      </b:if>
+    </b:if>
     <link href='https://fonts.googleapis.com' rel='preconnect'/>
     <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
     <!-- Pin Newsreader's optical size to 24 to request a smaller variable-weight font. -->
@@ -999,6 +1022,12 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
                 <b:if cond='data:blog.url != data:blog.homepageUrl'><h1 class='section-title'><data:blog.pageTitle/></h1></b:if>
                 <b:if cond='data:posts.empty'><p class='empty'>No posts found. <a expr:href='data:blog.homepageUrl'>Back to home</a>.</p></b:if>
                 <b:if cond='data:blog.url == data:blog.homepageUrl'>
+                  <b:if cond='data:blog.title'>
+                    <div itemscope='itemscope' itemtype='https://schema.org/WebSite'>
+                      <meta expr:content='data:blog.title' itemprop='name'/>
+                      <link expr:href='data:blog.canonicalHomepageUrl' itemprop='url'/>
+                    </div>
+                  </b:if>
                   <b:if cond='not data:posts.empty'><h2 class='section-title'>Latest posts</h2></b:if>
                   <div class='opening-cards'>
                     <b:loop index='index' values='data:posts' var='post'>
@@ -1201,11 +1230,16 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
                     </span>
                   </b:if>
                 <b:else/><span><data:post.author/></span></b:if>
-                <span><data:post.timestamp/></span>
+                <b:if cond='data:blog.pageType == "item" and data:post.timestampISO8601'>
+                  <time expr:datetime='data:post.timestampISO8601'>
+                    <b:if cond='not (data:post.body contains "datePublished")'><b:attr name='itemprop' value='datePublished'/></b:if>
+                    <data:post.timestamp/>
+                  </time>
+                <b:else/><span><data:post.timestamp/></span></b:if>
               </div>
             </b:includable>
             <b:includable id='labels' var='post'>
-              <b:if cond='data:post.labels'><div class='labels'><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url' rel='tag'><data:label.name/></a></b:loop></div></b:if>
+              <b:if cond='data:post.labels'><div class='labels'><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url' rel='tag'><b:if cond='data:blog.pageType == "item"'><span itemprop='articleSection'><data:label.name/></span><b:else/><data:label.name/></b:if></a></b:loop></div></b:if>
             </b:includable>
             <b:includable id='card' var='post'>
               <article class='post-card'>
@@ -1233,8 +1267,23 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
             </b:includable>
             <b:includable id='article' var='post'>
               <article class='article' itemscope='itemscope' expr:itemtype='data:blog.pageType == "item" ? "https://schema.org/BlogPosting" : "https://schema.org/WebPage"'>
-                <link itemprop='url' expr:href='data:post.url'/>
-                <b:if cond='data:blog.pageType == "item"'><link itemprop='mainEntityOfPage' expr:href='data:post.url'/></b:if>
+                <link expr:href='data:blog.canonicalUrl' itemprop='url'/>
+                <b:if cond='data:blog.locale'><meta expr:content='data:blog.locale' itemprop='inLanguage'/></b:if>
+                <b:if cond='data:blog.pageType == "item"'>
+                  <link expr:href='data:blog.canonicalUrl' itemprop='mainEntityOfPage'/>
+                  <!-- Respect posts that already supply individual Microdata properties. -->
+                  <b:if cond='not (data:post.body contains "itemprop" and data:post.body contains "description")'>
+                    <b:if cond='data:blog.metaDescription or data:post.snippet'>
+                      <meta expr:content='data:blog.metaDescription ? data:blog.metaDescription : data:post.snippet' itemprop='description'/>
+                    </b:if>
+                  </b:if>
+                  <b:if cond='data:view.featuredImage and not (data:post.body contains "itemprop" and data:post.body contains "image")'>
+                    <link expr:href='data:view.featuredImage' itemprop='image'/>
+                  </b:if>
+                  <b:if cond='data:post.lastUpdatedISO8601 and not (data:post.body contains "dateModified")'>
+                    <meta expr:content='data:post.lastUpdatedISO8601' itemprop='dateModified'/>
+                  </b:if>
+                </b:if>
                 <b:include data='post' name='labels'/>
                 <h1 expr:itemprop='data:blog.pageType == "item" ? "headline" : "name"'><b:if cond='data:post.title'><data:post.title/><b:else/>Untitled post</b:if></h1>
                 <b:if cond='data:blog.pageType == "item"'><b:include data='post' name='metadata'/></b:if>
