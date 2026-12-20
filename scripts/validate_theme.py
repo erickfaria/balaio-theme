@@ -39,11 +39,30 @@ def preview_css(css):
                   lambda match: settings[match[1]].get("value") or settings[match[1]]["default"], css)
 
 
+def check_expression(value):
+    """Lint the expression subset used here, without executing template input."""
+    tokens = re.sub(r'"[^"]*"|data:[a-zA-Z]\w*(?:\.\w+)*|\b(?:not|and|or|contains|true|false|resizeImage)\b|\d+', '', value)
+    if (not value.strip() or re.search(r'[^\s(),+<>=!?:]', tokens)
+            or tokens.count('?') != tokens.count(':')):
+        raise ValueError(f"Unsupported or incomplete Blogger expression: {value}")
+    depth = 0
+    for char in tokens:
+        depth += (char == '(') - (char == ')')
+        if depth < 0:
+            break
+    if depth:
+        raise ValueError(f"Unbalanced Blogger expression: {value}")
+
+
 def validate(path):
     root = ET.parse(path).getroot()
     errors = []
     ids = set()
     for node in root.iter():
+        for key, value in node.attrib.items():
+            if (key.startswith("{http://www.google.com/2005/gml/expr}")
+                    or key in ("cond", "values") or (node.tag == B + "with" and key == "value")):
+                check_expression(value)
         identifier = node.get("id")
         if identifier and node.tag != f"{B}includable":
             if identifier in ids:

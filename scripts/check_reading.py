@@ -1,0 +1,132 @@
+"""Run after build_preview.py with Playwright and Chromium. All requests stay local."""
+import os
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from playwright.sync_api import sync_playwright
+
+from reading_fixtures import CASES, WIDTHS
+
+PREVIEW = Path(__file__).resolve().parents[1] / 'preview'
+ORIGIN = 'https://example.test'
+# A simulated label page with self, duplicate and untrusted links and attributes.
+LABEL = '<div id="Blog1">' + ''.join(
+    f'<article class="post-card"><h2><a href="{url}" onclick="window.bad=1">{i}'
+    '&lt;img src=x onerror=alert(1)&gt;</a></h2>'
+    '<img class="post-image" src="javascript:alert(1)"></article>'
+    for i, url in enumerate(['/python.en.html?m=1', 'javascript:alert(1)', '//external.test',
+                             '/one', '/one?m=1', '/two', '/three', '/four'])
+) + '</div>'
+
+
+def exercise(browser, enabled):
+    context = browser.new_context(java_script_enabled=enabled, reduced_motion='reduce')
+    requests, errors = [], []
+
+    def serve(route):
+        url = urlsplit(route.request.url)
+        if url.hostname != 'example.test':
+            route.abort()
+        elif url.path.startswith('/search/label/'):
+            requests.append(url)
+            if len(requests) == 1:
+                route.fulfill(body=LABEL, content_type='text/html')
+            else:
+                route.fulfill(status=503)
+        else:
+            file = PREVIEW / url.path.lstrip('/')
+            if file.is_file() and file.resolve().is_relative_to(PREVIEW):
+                route.fulfill(path=file)
+            else:
+                route.fulfill(status=404)
+
+    context.route('**/*', serve)
+    page = context.new_page()
+    page.set_default_timeout(5000)
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    # Do not touch the real clipboard.
+    page.add_init_script('''Object.defineProperty(navigator, "clipboard", {value:{
+      async writeText(text) { if (window.deny) throw Error(); window.saved = text; }
+    }});''')
+    for locale in ('pt-BR', 'en'):
+        for name in CASES:
+            page.goto(f'{ORIGIN}/{name}.{locale}.html')
+            assert page.locator('h1').count() == 1
+            assert not page.locator('img:not([alt]), iframe:not([title])').count()
+            assert page.evaluate('new Set(Array.from(document.querySelectorAll("[id]"), n=>n.id)).size === document.querySelectorAll("[id]").length')
+            if name == 'series':
+                assert page.locator('.collection-nav').count() == 1 and not page.locator('.related').count()
+                for selector in ('.post-toc summary', '.balaio-solution summary'):
+                    page.locator(selector).press('Enter')
+                    assert page.locator(selector).evaluate('s=>s.parentElement.open')
+            if name == 'plain':
+                assert not page.locator('article img,.post-image-link').count()
+            if name == 'science' and enabled:
+                text = page.locator('.meta').inner_text()
+                assert ('min read' if locale == 'en' else 'min de leitura') in text
+                assert page.locator('.meta time').count() == 2
+            if name == 'python':
+                assert page.locator('pre code').count() == 9
+                assert page.locator('.code-tools button').count() == (9 if enabled else 0)
+                if enabled:
+                    button = page.locator('.code-tools button').first
+                    button.press('Enter')
+                    assert page.evaluate('window.saved') == page.locator('pre code').first.text_content()
+                    assert page.locator('[role=status]').first.inner_text() == ('Copied' if locale == 'en' else 'Copiado')
+                    page.evaluate('window.deny = true')
+                    button.press('Space')
+                    assert 'manual' in page.locator('[role=status]').first.inner_text()
+                    page.evaluate('window.deny = false')
+            if name == 'webp':
+                assert page.locator('figure img').evaluate('n=>n.naturalWidth === 1280 && n.naturalHeight === 720')
+            for width in WIDTHS:
+                page.set_viewport_size({'width': width, 'height': 840})
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (locale, enabled, name, width)
+                assert page.locator('.post-body').evaluate('n=>getComputedStyle(n).fontSize') == '24px'
+                if name == 'svg':
+                    svg = page.locator('figure svg')
+                    assert svg.get_attribute('viewBox') == '0 0 600 180'
+                    rect = svg.bounding_box()
+                    assert abs(rect['height'] - rect['width'] * .3) < 1, rect
+                    assert page.locator('p svg').bounding_box()['width'] == 16
+                if name in ('python', 'table'):
+                    box = page.locator('pre' if name == 'python' else 'table').first
+                    assert box.evaluate('n=>n.scrollWidth>n.clientWidth && getComputedStyle(n).overflowX==="auto"')
+    assert not requests
+    page.goto(f'{ORIGIN}/python.en.html')
+    page.locator('.related summary').press('Enter')
+    assert page.locator('.related > a').is_visible()
+    if enabled:
+        page.locator('.related li').nth(2).wait_for()
+        assert page.locator('.related li a').evaluate_all('links=>links.map(a=>a.pathname)') == ['/one', '/two', '/three']
+        assert not page.locator('.related img,.related [onclick]').count()
+        for _ in range(2):
+            page.locator('.related summary').press('Space')
+        assert len(requests) == 1
+        page.reload()
+        page.locator('.related summary').press('Enter')
+        page.locator('.related[data-requested] ul:not([aria-busy])').wait_for(state='attached')
+        assert page.locator('.related > a').is_visible() and not page.locator('.related li').count()
+        assert len(requests) == 2
+    else:
+        assert not requests
+    page.emulate_media(media='print')
+    assert not page.locator('.code-tools:visible,.related:visible').count()
+    assert page.locator('pre').first.evaluate('n=>getComputedStyle(n).whiteSpace') == 'pre-wrap'
+    page.emulate_media(media='screen')
+    page.goto(f'{ORIGIN}/short-home.html')
+    if enabled:
+        page.locator('.post-card').nth(9).wait_for()
+    assert page.locator('.post-card').count() == (10 if enabled else 2)
+    assert page.locator('.pager a').is_visible()
+    assert not errors, errors
+    context.close()
+
+
+if __name__ == '__main__':
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'))
+        for enabled in (False, True):
+            exercise(browser, enabled)
+        print(f'Chromium {browser.version}: {len(CASES) * len(WIDTHS) * 4} reading cases passed.')
+        browser.close()

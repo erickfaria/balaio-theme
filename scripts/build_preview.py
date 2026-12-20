@@ -7,6 +7,7 @@ import xml.etree.ElementTree as ET
 import re
 from build_locales import TRANSLATIONS
 from validate_theme import preview_css
+from reading_fixtures import generate, WIDTHS
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "preview"
@@ -108,7 +109,9 @@ def build():
     (OUT / "observation.svg").write_text('''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360"><rect width="480" height="360" fill="#e5edf0"/><g stroke="#365b7b" fill="none" stroke-width="2"><circle cx="240" cy="180" r="100"/><ellipse cx="240" cy="180" rx="150" ry="45" transform="rotate(35 240 180)"/><ellipse cx="240" cy="180" rx="150" ry="45" transform="rotate(-35 240 180)"/></g><circle cx="240" cy="180" r="12" fill="#365b7b"/></svg>''')
     cards = []
     for index, (label, title, summary, picture) in enumerate(POSTS):
-        image = '<a class="post-image-link" href="article.html" tabindex="-1" aria-hidden="true"><img class="post-image" src="observation.svg" srcset="observation.svg?size=320 320w, observation.svg?size=640 640w" sizes="auto, (max-width: 600px) 240px, (max-width: 1144px) 45vw, 515px" alt="" width="640" height="480" loading="lazy" decoding="async"></a>' if picture else ''
+        image = '<a class="post-image-link" href="article.html" tabindex="-1" aria-hidden="true"><img class="post-image" src="observation.svg" srcset="observation.svg?size=320 320w, observation.svg?size=640 640w" sizes="(max-width: 600px) 240px, (max-width: 1144px) 45vw, 515px" alt="" width="640" height="480" loading="lazy" decoding="async"></a>' if picture else ''
+        if index == 0:
+            image = image.replace('loading="lazy"', 'loading="eager"')
         cards.append(f'<article class="post-card"><div class="post-copy"><div class="labels">{escape(label)}</div><h2><a href="article.html">{escape(title)}</a></h2><p class="post-summary">{escape(summary)}</p><div class="meta"><span>Equipe Balaio</span><span>11 de outubro de 2026</span></div></div>{image}</article>'.replace('href="article.html"', f'href="post-{index + 1}.html"'))
     b = "{http://www.google.com/2005/gml/b}"
     introduction = TREE.find(f".//{b}widget[@id='HTML1']/{b}widget-settings/{b}widget-setting[@name='content']").text
@@ -128,9 +131,9 @@ def build():
     (OUT / "index.html").write_text(page("Início", intro + RESOURCES + listing(cards, "older-5.html", home=True)))
     # Reproduce Blogger delivering only two posts despite a higher configured maximum.
     (OUT / "short-home.html").write_text(page("Home paginada", intro + RESOURCES + listing(cards[:2], "older-1.html", home=True)))
-    frames = ''.join(f'<iframe id="width-{width}" src="short-home.html" width="{width}" height="900" title="Home {width}px" style="display:block;border:0"></iframe>' for width in (320, 360, 768, 1440))
+    frames = ''.join(f'<iframe id="width-{width}" src="short-home.html" width="{width}" height="900" title="Home {width}px" style="display:block;border:0"></iframe>' for width in WIDTHS)
     (OUT / "responsive-home.html").write_text('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Home responsiva</title><body>' + frames + '</body></html>')
-    reading_frames = ''.join(f'<iframe id="{name}-{width}" src="{name}.html" width="{width}" height="900" title="{name} {width}px" style="display:block;border:0"></iframe>' for name in ('article', 'privacy', 'stress') for width in (320, 360, 768, 1440))
+    reading_frames = ''.join(f'<iframe id="{name}-{width}" src="{name}.html" width="{width}" height="900" title="{name} {width}px" style="display:block;border:0"></iframe>' for name in ('article', 'privacy', 'stress') for width in WIDTHS)
     (OUT / "responsive-reading.html").write_text('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Leitura responsiva</title><body>' + reading_frames + '</body></html>')
     (OUT / "short-nojs.html").write_text(page("Sem JavaScript", intro + RESOURCES + listing(cards[:2], "older-1.html", home=True, page_limit=0)))
     for index in range(4):
@@ -163,11 +166,11 @@ def build():
     (OUT / "short-missing-blog.html").write_text(page("Resposta incompleta", intro + RESOURCES + listing(cards[:2], "missing-blog-page.html", home=True)))
     pages_dir = OUT / "p"
     pages_dir.mkdir(exist_ok=True)
-    frames = ''.join(f'<iframe id="width-{width}" src="index.html" width="{width}" height="900" title="Menu {width}px" style="display:block;border:0"></iframe>' for width in (320, 360, 768, 1440))
+    frames = ''.join(f'<iframe id="width-{width}" src="index.html" width="{width}" height="900" title="Menu {width}px" style="display:block;border:0"></iframe>' for width in WIDTHS)
     (OUT / "responsive-menu.html").write_text('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Menu responsivo</title><body>' + frames + '</body></html>')
     (OUT / "search-nojs.html").write_text('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Busca sem JavaScript</title><iframe id="nojs" sandbox="allow-same-origin allow-forms" src="short-nojs.html" width="360" height="900" title="Busca sem JavaScript"></iframe></html>')
     (OUT / "header-mobile.html").write_text('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Cabeçalho móvel</title><body style="margin:0"><iframe id="mobile" src="index.html" width="360" height="900" title="Celular 360px" style="border:0"></iframe></body></html>')
-    article = '''<div class="content-grid article-grid"><div><article class="article"><div class="labels">Ciência</div><h1>O que uma pergunta pode mudar?</h1><div class="meta"><span>Equipe Balaio</span><span>11 de outubro de 2026</span></div><div class="post-body"><p>Às vezes, aprender começa com uma pausa. Olhamos para algo familiar e percebemos que ainda há uma pergunta a fazer.</p><h2>O espaço entre observar e entender</h2><p>A curiosidade aproxima ideias distantes. Podemos começar com um detalhe cotidiano, reunir observações e comparar explicações.</p><blockquote>Uma boa pergunta abre espaço para continuar pensando.</blockquote><p>Este texto é fictício e serve para avaliar a tipografia do tema.</p><h2>Um pequeno registro</h2><table><thead><tr><th>Etapa</th><th>Pergunta</th></tr></thead><tbody><tr><td>Observação</td><td>O que aconteceu?</td></tr><tr><td>Investigação</td><td>Como podemos conferir?</td></tr></tbody></table><pre><code>perguntas = ["Como?", "Por quê?", "Como conferir?"]</code></pre><h2>Para continuar</h2><ul><li>Registrar o que sabemos.</li><li>Identificar o que ainda falta descobrir.</li><li>Revisitar as primeiras hipóteses.</li></ul><p><a href="index.html">Voltar às publicações</a></p></div></article></div></div>'''
+    article = '''<div class="content-grid article-grid"><div><article class="article"><div class="labels">Ciência</div><h1>O que uma pergunta pode mudar?</h1><div class="meta"><span>Equipe Balaio</span><span>11 de outubro de 2026</span></div><div class="post-body"><p>Às vezes, aprender começa com uma pausa. Olhamos para algo familiar e percebemos que ainda há uma pergunta a fazer.</p><h2>O espaço entre observar e entender</h2><p>A curiosidade aproxima ideias distantes. Podemos começar com um detalhe cotidiano, reunir observações e comparar explicações.</p><blockquote>Uma boa pergunta abre espaço para continuar pensando.</blockquote><p>Este texto é fictício e serve para avaliar a tipografia do tema.</p><h2>Um pequeno registro</h2><table tabindex="0"><thead><tr><th>Etapa</th><th>Pergunta</th></tr></thead><tbody><tr><td>Observação</td><td>O que aconteceu?</td></tr><tr><td>Investigação</td><td>Como podemos conferir?</td></tr></tbody></table><pre tabindex="0"><code>perguntas = ["Como?", "Por quê?", "Como conferir?"]</code></pre><h2>Para continuar</h2><ul><li>Registrar o que sabemos.</li><li>Identificar o que ainda falta descobrir.</li><li>Revisitar as primeiras hipóteses.</li></ul><p><a href="index.html">Voltar às publicações</a></p></div></article></div></div>'''
     article = article.replace('<article class="article">', '<article class="article" itemscope itemtype="https://schema.org/BlogPosting">', 1)
     article = article.replace('<span>Equipe Balaio</span>', author_markup(), 1)
     (OUT / "author.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" fill="#edf5ef"/><circle cx="32" cy="24" r="11" fill="#5d6b64"/><path d="M12 64v-8a20 20 0 0 1 40 0v8" fill="#5d6b64"/></svg>')
@@ -221,7 +224,7 @@ def build():
     (OUT / 'guide.en.html').write_text(english_page.replace('lang="pt-BR"', 'lang="en"'))
     (OUT / 'topics-empty.html').write_text(page('Sem assuntos publicados', intro + listing(cards[:2], home=True)).replace(TOPICS, ''))
     (OUT / 'reference-nojs.html').write_text('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Referências sem JavaScript</title><iframe sandbox="allow-same-origin allow-forms" src="index.html" width="360" height="1100" title="Guias e assuntos sem scripts"></iframe></html>')
-    frames = ''.join('<iframe src="' + name + '.html" width="' + str(width) + '" height="1000" title="' + name + ' ' + str(width) + 'px" style="display:block;border:0"></iframe>' for name in ('index', 'guide', 'book', 'chapter', 'library', 'docs-use', 'author-long-name', 'resources-empty') for width in (320, 360, 768, 1440))
+    frames = ''.join('<iframe src="' + name + '.html" width="' + str(width) + '" height="1000" title="' + name + ' ' + str(width) + 'px" style="display:block;border:0"></iframe>' for name in ('index', 'guide', 'book', 'chapter', 'library', 'docs-use', 'author-long-name', 'resources-empty') for width in WIDTHS)
     (OUT / 'responsive-reference.html').write_text('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Guias e autoria responsivos</title><body>' + frames + '</body></html>')
     for index in range(len(cards)):
         (OUT / f"post-{index + 1}.html").write_text(page(POSTS[index][1], article))
@@ -248,14 +251,15 @@ def build():
     (OUT / 'contact-disabled.html').write_text(static_page('Contact disabled', disabled_body))
     for kind in ('error', 'success'):
         (OUT / f'contact-{kind}.html').write_text(static_page('Contact feedback', contact_body, english=True, feedback=kind))
-    contact_frames = ''.join(f'<iframe id="{name}-{width}" src="{name}.html" width="{width}" height="1200" title="{name} {width}px" style="display:block;border:0"></iframe>' for name in ('contact','contact.en') for width in (320,360,768,1440))
+    contact_frames = ''.join(f'<iframe id="{name}-{width}" src="{name}.html" width="{width}" height="1200" title="{name} {width}px" style="display:block;border:0"></iframe>' for name in ('contact','contact.en') for width in WIDTHS)
     (OUT / 'responsive-contact.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>Contact forms</title><body>'+contact_frames+'</body></html>')
     (OUT / 'contact-nojs.html').write_text('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Contact without scripts</title><iframe id="nojs" sandbox="allow-same-origin allow-forms" src="contact.html" width="360" height="1200" title="Contact without JavaScript"></iframe></html>')
     sample = (ROOT / 'examples/post.pt-BR.html').read_text(encoding='utf-8')
     media = '<figure><img src="observation.svg" alt="Ilustração geométrica de órbitas" width="480" height="360"><figcaption>Imagem original para teste de layout.</figcaption></figure><div class="video"><iframe src="about:blank" title="Contêiner de vídeo de teste"></iframe></div>'
     (OUT / 'media.html').write_text(page('Post sample', '<div class="content-grid article-grid"><article class="article"><h1>Modelo de postagem responsiva</h1><div class="post-body">' + sample + media + '</div></article></div>'))
-    stress = '<div class="content-grid article-grid"><div><article class="article"><h1>' + ('Conhecimento' * 10) + '</h1><div class="post-body"><p>' + ('https://example.org/long-reference-' * 20) + '</p><pre><code>' + ('long_code_without_breaks_' * 30) + '</code></pre><table><tr><td>' + ('measurement_' * 30) + '</td></tr></table></div></article></div></div>'
+    stress = '<div class="content-grid article-grid"><div><article class="article"><h1>' + ('Conhecimento' * 10) + '</h1><div class="post-body"><p>' + ('https://example.org/long-reference-' * 20) + '</p><pre tabindex="0"><code>' + ('long_code_without_breaks_' * 30) + '</code></pre><table tabindex="0"><tr><td>' + ('measurement_' * 30) + '</td></tr></table></div></article></div></div>'
     (OUT / "stress.html").write_text(page("Responsive stress fixture", stress))
+    generate(OUT, page, SOURCE)
     print(f"Preview generated in {OUT}. This does not validate Blogger import.")
 
 
