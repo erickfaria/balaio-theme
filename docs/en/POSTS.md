@@ -42,3 +42,5 @@ Check long titles, media, tables and code at a narrow phone width after publishi
 ## Reading and list previews
 
 The theme uses Newsreader at 24px with a 1.75 line height for post/page bodies. H2/H3 scale relative to the selected reading size. Avoid fixed font sizes copied from other editors, which can override theme typography. For long posts, insert Blogger’s native jump break after the introduction; it leaves the full article available on its permalink and can help home-page pagination. The maximum home-page count is a Blogger setting, not a theme limit. [Post editor](https://support.google.com/blogger/answer/154172?hl=en) · [Installation](INSTALLATION.md).
+
+[SVG, code, footnotes and optional components](EDITORIAL.md) · [Cover images](DISCOVER.md) · [Accessibility checklist](ACCESSIBILITY.md)

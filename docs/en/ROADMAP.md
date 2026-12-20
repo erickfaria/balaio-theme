@@ -4,7 +4,7 @@
 
 ## Current base
 
-v0.2.0-rc.6 adds mobile spacing, Pages navigation, native Designer controls and 22px reading to the minimal original base. The previous v0.1.0 has owner-confirmed import. The new candidate retains two opening cards and supplements short lists through native pagination, with Portuguese rc.6 import and its ten-post home confirmed on October 12, 2026.
+v0.3.0-rc.1 retains 24px reading and adds cover controls, topic discovery and technical writing components. [Current checks](VALIDATION.md).
 
 ## Platform checklist
 
@@ -29,5 +29,5 @@ v0.2.0-rc.6 adds mobile spacing, Pages navigation, native Designer controls and 
 1. Validate the candidate’s native color/font controls in Theme Designer. Optional logo remains future work.
 2. Higher-resolution images and topic navigation.
 3. Embedded comments and threaded replies.
-4. Reading time, sharing and related articles using progressive enhancement.
+4. Verify real dates, label results and social cards on migrated blogs.
 5. A public demo and visual review with downloaded fonts.

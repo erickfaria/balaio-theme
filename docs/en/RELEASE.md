@@ -1,12 +1,10 @@
-# Install and upgrade — v0.2.0-rc.18
+# Install and upgrade — v0.3.0-rc.1
 
 [English](RELEASE.md) · [Português](../RELEASE.md)
 
-**v0.2.0-rc.18** uses the native Pages and Menu gadgets for all top links. A nonempty home below the target includes continuation only if an older-posts URL and a positive page budget are available. [Navigation](PAGES.md) · [Home](HOME.md).
+**v0.3.0-rc.1** is for test blogs. Back up the XML and record Layout, robots and Analytics settings. Compare [native metadata](SEO.md), [covers](DISCOVER.md) and a [technical article](EDITORIAL.md) on desktop and mobile. Widget IDs and the conditional Analytics include are preserved.
 
-Newsreader uses the lighter optical-size 24 instance under SIL OFL 1.1. Reading defaults to 24px. CSS removes an unused third highlight color and repeated layout rules. Blogger continues to supply canonical URLs, descriptions and configured Analytics. [Performance](PERFORMANCE.md) · [SEO](SEO.md).
-
-Use a separate test blog before updating production. [Release downloads](https://github.com/erickfaria/balaio-theme/releases/tag/v0.2.0-rc.18) · [Validation](VALIDATION.md).
+Download the XML from [PR #28](https://github.com/erickfaria/balaio-theme/pull/28) or use the install artifact of a successful Actions run. Artifacts expire after 14 days. Rebuild from the same commit using the instructions below. [Validation](VALIDATION.md) · [Previous release](https://github.com/erickfaria/balaio-theme/releases/tag/v0.2.0-rc.18)
 
 ## Other features
 
@@ -18,17 +16,17 @@ Use a separate test blog before updating production. [Release downloads](https:/
 
 | File | Use |
 | --- | --- |
-| `balaio-0.2.0-rc.18.zip` | Install package: templates, bilingual guides, HTML/Markdown page and material examples, version, changelog and MIT/OFL notices |
+| `balaio-0.3.0-rc.1.zip` | Install package: templates, bilingual guides, HTML/Markdown page and material examples, version, changelog and MIT/OFL notices |
 | `balaio.xml` | Portuguese interface |
 | `balaio.en.xml` | English interface |
 | `SHA256SUMS.txt` | SHA-256 checksums for the three assets above |
 
-The ZIP extracts into `balaio-0.2.0-rc.18/`. Select an XML inside `theme/`; do not upload the ZIP as a Blogger theme. The install package excludes development scripts, development tests, backups and generated previews. GitHub's automatic source archives include tracked development files.
+The ZIP extracts into `balaio-0.3.0-rc.1/`. Select an XML inside `theme/`; do not upload the ZIP as a Blogger theme. The install package excludes development scripts, development tests, backups and generated previews. GitHub's automatic source archives include tracked development files.
 
 ## Upgrade from an earlier version
 
 1. Back up your current Blogger XML and record custom gadgets, links and Designer values. Use a separate test blog first.
-2. In **Theme → menu → Edit HTML**, paste the complete candidate XML in the chosen language and save. The CSS source comment identifies `v0.2.0-rc.18`.
+2. In **Theme → menu → Edit HTML**, paste the complete candidate XML in the chosen language and save. The CSS source comment identifies `v0.3.0-rc.1`.
 3. Review **Layout → Pages** and use **Menu** for extra links. If you used automatic discovery, add those links to the native gadgets. If you customized continuation limits, transfer them to the [new XML variables](HOME.md).
 4. Review the Introduction, Topics and any legacy widgets in Layout. Move any links you still need into Pages or Menu. Shorten a saved Introduction if you want the compact homepage.
 5. In **Theme → Customize → Advanced**, check colors and **Post and page font**. Saved settings may retain an old size; choose 24px if needed. Reading width and pastel defaults remain documented in [CUSTOMIZATION.md](CUSTOMIZATION.md).
@@ -53,7 +51,7 @@ sha256sum -c SHA256SUMS.txt
 
 Original code/design/examples are MIT. Inter and Newsreader are SIL OFL 1.1; notices remain in `licenses/`. Google Fonts is optional hosting and Blogger is an external platform. [Resource inventory](PROVENANCE.md).
 
-From the matching Git tag, with Python 3.10+, Node.js 22+ (syntax checks) and Git:
+From the matching commit or Git tag, with Python 3.10+, Node.js 22+ (syntax checks) and Git:
 
 ```sh
 make check
