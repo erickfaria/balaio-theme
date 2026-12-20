@@ -486,7 +486,7 @@ body#layout .navigation .navbar {
   display:block;
   width:100%;
   aspect-ratio:4/3;
-  object-fit:cover;
+  object-fit:scale-down;
   border-radius:2px;
 }
 .post-summary {
@@ -652,12 +652,21 @@ body#layout .navigation .navbar {
 .post-body a {
   text-decoration:underline;
 }
+/* Constrain standalone diagrams, never nested SVG symbols or inline icons. */
+.post-body > svg[viewBox],.post-body figure > svg[viewBox],.post-body svg.balaio-diagram {
+  max-width:100%;
+  height:auto;
+}
+.post-body :is(figure,.wp-caption,.separator) {
+  max-width:100%;
+  margin-inline:0;
+}
 .post-body img {
+  max-width:100%;
   height:auto;
 }
 .post-body figure {
-  max-width:100%;
-  margin:24px 0;
+  margin-block:24px;
 }
 .post-body figcaption {
   color:var(--muted);
@@ -1249,20 +1258,25 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
                   <p class='post-summary'><data:post.snippet/></p>
                   <b:include data='post' name='metadata'/>
                 </div>
-                <b:if cond='data:post.thumbnailUrl'>
-                  <b:with value='resizeImage(data:post.thumbnailUrl, 320, "4:3")' var='small'>
-                    <b:with value='resizeImage(data:post.thumbnailUrl, 640, "4:3")' var='large'>
-                      <a class='post-image-link' expr:href='data:post.url' tabindex='-1' aria-hidden='true'>
-                        <img alt='' class='post-image' expr:src='data:post.thumbnailUrl' loading='lazy' decoding='async' width='640' height='480'>
-                          <b:if cond='data:small and data:large and data:small != data:large'>
-                            <b:attr name='srcset' expr:value='data:small + " 320w, " + data:large + " 640w"'/>
-                            <b:attr name='sizes' value='auto, (max-width: 600px) 240px, (max-width: 1144px) 45vw, 515px'/>
-                          </b:if>
-                        </img>
-                      </a>
+                <!-- Disable at render time so hidden thumbnails cost no requests. -->
+                <b:with var='showThumbnails' value='true'>
+                  <b:if cond='data:showThumbnails and (data:post.firstImageUrl or data:post.thumbnailUrl)'>
+                    <b:with var='cover' value='data:post.firstImageUrl ? data:post.firstImageUrl : data:post.thumbnailUrl'>
+                      <b:with value='resizeImage(data:cover, 320)' var='small'>
+                        <b:with value='resizeImage(data:cover, 640)' var='large'>
+                          <a class='post-image-link' expr:href='data:post.url' tabindex='-1' aria-hidden='true'>
+                            <img alt='' class='post-image' expr:src='data:cover' expr:loading='data:post.id == data:posts.first.id ? "eager" : "lazy"' decoding='async' width='640' height='480'>
+                              <b:if cond='data:small and data:large and data:small != data:large'>
+                                <b:attr name='srcset' expr:value='data:small + " 320w, " + data:large + " 640w"'/>
+                                <b:attr name='sizes' value='(max-width: 600px) 240px, (max-width: 1144px) 45vw, 515px'/>
+                              </b:if>
+                            </img>
+                          </a>
+                        </b:with>
+                      </b:with>
                     </b:with>
-                  </b:with>
-                </b:if>
+                  </b:if>
+                </b:with>
               </article>
             </b:includable>
             <b:includable id='article' var='post'>
