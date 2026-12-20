@@ -5,6 +5,11 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 TRANSLATIONS = {
+    "min de leitura": "min read",
+    "Atualizado em": "Updated on",
+    "Copiar código": "Copy code",
+    "Copiado": "Copied",
+    "Selecione e copie o código manualmente.": "Select and copy the code manually.",
     "Formulário de contato": "Contact form",
     "Envie uma mensagem": "Send a message",
     "Nome (opcional)": "Name (optional)",

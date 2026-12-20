@@ -731,14 +731,52 @@ body#layout .navigation .navbar {
   padding:4px 24px;
   color:var(--muted);
 }
+.post-body pre,.post-body code,.post-body samp {
+  font-family:ui-monospace,"Liberation Mono",monospace;
+}
 .post-body pre {
   overflow:auto;
+  max-width:100%;
   background:var(--wash);
-  padding:20px;
-  font:14px/1.6 monospace;
+  padding:16px;
+  font-size:16px;
+  line-height:1.6;
+  tab-size:4;
+  white-space:pre;
+  overflow-wrap:normal;
 }
-.post-body code {
-  font-family:monospace;
+.post-body pre code {
+  font:inherit;
+  white-space:inherit;
+}
+.post-body :is(pre.balaio-output,pre:has(> samp)) {
+  background:var(--card-sand);
+  border-inline-start:3px solid var(--muted);
+}
+.code-tools {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:4px 10px;
+  background:var(--wash);
+  padding:6px 16px 0;
+  font:var(--interface-font);
+  font-size:14px;
+}
+.code-tools + pre {
+  margin-top:0;
+}
+.code-tools span {
+  margin-inline-start:auto;
+}
+.code-tools button {
+  background:var(--paper);
+  border:1px solid currentColor;
+  color:var(--accent);
+  border-radius:6px;
+  min-height:40px;
+  padding:6px 10px;
+  cursor:pointer;
 }
 .post-body table {
   display:block;
@@ -956,7 +994,28 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
   }
 }
 @media print {
-  .masthead,.site-footer,.pager,.comments,.skip {
+  .masthead,.site-footer,.pager,.comments,.skip,.code-tools,.related,.collection-nav {
+    display:none!important;
+  }
+  .post-body pre {
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    overflow:visible;
+    font-size:10pt;
+  }
+  .post-body table {
+    display:table;
+    table-layout:fixed;
+    width:100%;
+    font-size:10pt;
+  }
+  .post-body :is(h2,h3,h4,figcaption) {
+    break-after:avoid;
+  }
+  .post-body :is(figure,blockquote,tr) {
+    break-inside:avoid;
+  }
+  .post-body .video {
     display:none;
   }
   .content-grid {
@@ -1312,6 +1371,70 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
                 </b:with>
               </article>
             </b:includable>
+            <b:includable id='readingTools'>
+              <script id='reading-tools' type='text/javascript'
+                      data-minutes='min de leitura' data-updated='Atualizado em'
+                      data-copy='Copiar código' data-ok='Copiado' data-error='Selecione e copie o código manualmente.'>//<![CDATA[
+(() => {
+  'use strict';
+  const script = document.currentScript;
+  const article = script.closest('.article');
+  if (!article) return;
+  const body = article.querySelector('.post-body');
+  const meta = article.querySelector('.meta');
+  const labels = script.dataset;
+  const element = (tag, text) => {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    return node;
+  };
+
+  if (meta && !body.querySelector('.reading-time')) {
+    const words = body.textContent.match(/\S+/g);
+    if (words) meta.append(element('span', Math.ceil(words.length / 200) + ' ' + labels.minutes));
+  }
+  // Suppress same-day edits, missing values and updates already shown by the author.
+  const published = meta && meta.querySelector('time[datetime]');
+  const modified = article.querySelector('meta[itemprop="dateModified"]');
+  if (published && modified && !body.querySelector('time[itemprop="dateModified"],.balaio-update')) {
+    const date = new Date(modified.content);
+    if (date - Date.parse(published.dateTime) >= 86400000) {
+      const time = element('time', labels.updated + ' ' + date.toLocaleDateString(document.documentElement.lang || undefined));
+      time.dateTime = modified.content;
+      meta.append(time);
+    }
+  }
+
+  for (const pre of body.querySelectorAll('pre')) {
+    const code = pre.querySelector(':scope > code');
+    if (!code || pre.matches('.balaio-output') || pre.querySelector('button')) continue;
+    const language = code.dataset.language || pre.dataset.language ||
+      (/(?:^|\s)lang(?:uage)?-([\w.+#-]+)/i.exec(code.className + ' ' + pre.className) || [])[1];
+    const bar = element('div', language || '');
+    bar.className = 'code-tools';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      const status = element('span', '');
+      status.setAttribute('role', 'status');
+      const copy = element('button', labels.copy);
+      copy.type = 'button';
+      let timer;
+      copy.addEventListener('click', async () => {
+        clearTimeout(timer);
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          status.textContent = labels.ok;
+        } catch (_) {
+          status.textContent = labels.error;
+        }
+        timer = setTimeout(() => { status.textContent = ''; }, 3500);
+      });
+      bar.append(status, copy);
+    }
+    if (language || bar.children.length) pre.before(bar);
+  }
+})();
+              //]]></script>
+            </b:includable>
             <b:includable id='article' var='post'>
               <article class='article' itemscope='itemscope' expr:itemtype='data:blog.pageType == "item" ? "https://schema.org/BlogPosting" : "https://schema.org/WebPage"'>
                 <link expr:href='data:blog.canonicalUrl' itemprop='url'/>
@@ -1336,6 +1459,9 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
                 <b:if cond='data:blog.pageType == "item"'><b:include data='post' name='metadata'/></b:if>
                 <div class='post-body' expr:itemprop='data:blog.pageType == "item" ? "articleBody" : "text"'><data:post.body/></div>
                 <nav aria-label='Voltar às publicações' class='pager'><a expr:href='data:blog.homepageUrl'>Voltar ao início</a></nav>
+                <b:if cond='data:blog.pageType == "item" or data:post.body contains "&lt;pre"'>
+                  <b:include name='readingTools'/>
+                </b:if>
                 <b:if cond='data:blog.pageType == "item" and data:post.allowComments'>
                   <section class='comments' id='comments' aria-label='Comentários'>
                     <h2>Comentários (<data:post.numComments/>)</h2>
