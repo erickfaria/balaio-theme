@@ -4,12 +4,28 @@
 
 The current theme uses native navigation, open Inter and Newsreader fonts, and 24px body text. Blogger calls its Analytics integration when an ID is configured in Settings. [Analytics](ANALYTICS.md) · [Validation](VALIDATION.md).
 
+## 0.3.0-rc.1 cost and targets
+
+Run `python3 scripts/compare_weight.py 626ab4d` in a clone with that commit. Values are raw / gzip bytes for the Portuguese XML and isolated source blocks. XML includes the blocks and is compiled by Blogger. Do not add the rows or interpret these as transferred page sizes.
+
+| Component / Componente | rc.18 | 0.3.0-rc.1 |
+| --- | ---: | ---: |
+| XML | 41289 / 10254 | 56469 / 13690 |
+| CSS | 17515 / 4250 | 20545 / 4949 |
+| home-continuation | 7145 / 2398 | 7145 / 2398 |
+| reading-tools | 0 / 0 | 2960 / 1249 |
+| related-posts | 0 / 0 | 3080 / 1277 |
+
+CSS adds 699 gzip bytes. The homepage receives neither new script. Posts receive reading tools, and labeled posts without a recognized manual series can receive the related script. Static pages receive the reading tools only for preformatted blocks or tables. The related list requests one native page only on expansion. It can load up to three lazy thumbnails. No new font or tracker is required.
+
+Target [Core Web Vitals](https://web.dev/articles/vitals) at the 75th percentile separately for mobile and desktop. LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1. Compare equivalent URLs, settings, content and date ranges in Search Console or CrUX when sufficient samples exist. Measure image bytes on the published site. Local gzip comparisons establish no field outcome.
+
 ## How the theme limits work
 
 - One Google Fonts stylesheet and two preconnections, with `display=swap` and device fallbacks. Inter keeps weights 400–750. Newsreader keeps weights 400–700 and pins optical size to 24 for a smaller WOFF2 file. [Licenses](PROVENANCE.md).
 - Two HTML highlights and native pagination. A nonempty home below the target with an older-posts link can include the continuation script. It waits for the initial HTML and requests up to four pages at low priority by default. [Home settings](HOME.md).
 - Inert template parsing; the theme reads only the response’s Blog1 widget and rebuilds entries with text, links and thumbnails. Fetched scripts, event handlers and styles are never inserted into the active document. Native pagination remains on failure.
-- Decorative thumbnails have dimensions, lazy loading and asynchronous decoding. When Blogger offers two distinct sizes, the browser chooses between 320w and 640w. The original URL remains the fallback. Entries without thumbnails remain readable.
+- Decorative thumbnails have reserved frames and asynchronous decoding. Only the first card requests eager loading. When Blogger offers two distinct sizes, the browser chooses between 320w and 640w. The original URL remains the fallback. Entries without thumbnails remain readable.
 - Page-specific titles, Blogger canonical and metadata, with visible-content microdata. No special crawler scripts or duplicated metadata.
 - The legacy sidebar section is reserved for the Layout editor so widgets have a place during migration. Check the editor and public HTML after importing the XML.
 

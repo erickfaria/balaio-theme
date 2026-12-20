@@ -16,11 +16,11 @@
 
 The first two posts on the home page are cards. Remaining posts appear once in the list. Search, labels and archives use the normal list. Automatic continuation runs only on the home page; see [HOME.md](HOME.md) for its target, request limit and off switch. Selection is automatic, not manual.
 
-With fewer than two posts, cards show only the available entries. Without a thumbnail, text remains visible. To change the count, keep the three Blog widget conditions consistent: cards use `index < 2`, the list starts at `index >= 2`, and the list heading appears at `index == 2`.
+With fewer than two posts, cards show only the available entries. Without a thumbnail, text remains visible. To change the count, keep the three Blog widget conditions consistent: cards use `index < 2`, the list starts at `index >= 2`, and the list heading appears at `data:posts.size > 2`.
 
 ## Native color and font controls
 
-Version v0.2.0-rc.7 includes controls under **Theme → Customize → Advanced** using [Blogger's documented color/font variables](https://support.google.com/blogger/answer/46871?hl=en). Import the updated XML in a test blog first. These controls still need confirmation in the live Designer. They are absent from the previous stable v0.1.0.
+Version v0.3.0-rc.1 includes controls under **Theme → Customize → Advanced** using [Blogger's documented color/font variables](https://support.google.com/blogger/answer/46871?hl=en). Import the updated XML in a test blog first. These controls still need confirmation in the live Designer. They are absent from the previous stable v0.1.0.
 
 The controls cover page background, main and secondary text, links/buttons, dividers, green and sand pastel surfaces, interface font and post/page font. Choose pale backgrounds and dark text. The default palette passes a 4.5:1 contrast check for normal text on its three reading and card surfaces. Custom colors need a new contrast check.
 
@@ -58,10 +58,17 @@ On screens up to 800px, the header and introduction use shorter spacing. There i
 
 ## End of posts and pages
 
-Recommended rc.7 hides the sidebar on every page and keeps only Report abuse in a compact footer. The last published v0.2.0-rc.4 package still retains the listing sidebar. Inherited Profile, Attribution, BlogSearch, BlogArchive, FeaturedPost and ReportAbuse gadgets are hidden by CSS. Remove old gadgets in Layout if Blogger retains them on import, to eliminate their HTML too. Select Contact and Privacy in the top Pages gadget. License notices remain in the source and distribution. Reimport the updated XML to apply these changes; the stable v0.1.0 package retains its original footer.
+The public layout keeps the compact Report abuse footer. Review retained gadgets in Layout after migration.
 
 The reading default is 24px with a 1.75 line height. Installed Designer settings may preserve a previous size: choose 24px in **Post and page font** after importing if needed.
 
 ## Search and spacing
 
 The magnifier stays beside the title at every width. Tap/click it or use Enter/Space to open; Tab reaches the field and Enter submits native search. Toggle the magnifier again to close. In rc.10, the field opens to the left on the same row as the magnifier; a small arrow submits. On phones the title yields its space while search is open; closing restores it without shifting content. The brief transition respects reduced-motion preferences. Native `details/summary` needs no additional JavaScript. `.search` sets the open field’s maximum width; `.intro` and `.content-grid` control the gap before posts. Native introduction-section/widget margins are reset to avoid doubled spacing.
+
+## Optional reading features
+
+- Change `<b:with var='showThumbnails' value='true'>` to `false` in the card include to omit listing images and their use in related links. Article images and native sharing remain intact.
+- Remove just the `max-image-preview:large` meta tag to inherit the default preview size. Keep `all-head-content`. [Discover](DISCOVER.md)
+- Remove the `relatedPosts` include call to keep only the native topic link. Remove the `readingTools` call to disable the estimate, displayed update and code controls. Keep the named definitions for easy restoration.
+- [Editorial classes](EDITORIAL.md) are opt-in. [Accessibility](ACCESSIBILITY.md) covers colors, keyboard and zoom.

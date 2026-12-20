@@ -11,7 +11,20 @@ The theme provides a technical foundation. Rankings, indexing and citations also
 - Describes visible article content with schema.org `BlogPosting` microdata (headline, author, body and permalink). Static pages use `WebPage`. Microdata avoids constructing JSON from unescaped post text. No invented dates, ratings, organization or publisher credentials are emitted.
 - Uses normal HTML links, responsive reading layouts and decorative card images with empty alt text, dimensions and asynchronous decoding. Descriptive images inside posts still need your own alt text.
 
-Google supports article microdata and recommends applicable, accurate properties. The current schema is deliberately partial: publication/modification dates and representative high-resolution images need verified Blogger data bindings before they can be added. Validate the **published** page with [Rich Results Test](https://search.google.com/test/rich-results), then inspect it in Search Console. A valid template XML is not proof that Blogger renders the schema correctly. [Article documentation](https://developers.google.com/search/docs/appearance/structured-data/article).
+## Metadata ownership and platform limits
+
+| Location | Source and fallback |
+| --- | --- |
+| Head | Blogger's single `all-head-content` supplies canonical, configured descriptions, feeds, crawler policy and native OG title, URL, description and image when present. Search, label and archive indexing remain under Blogger settings. |
+| Sharing | Balaio supplies OG type and site name, a locale when language and country are available, Twitter title, configured description and card. A recognized non-video cover can supply a large card. Dimensions and alt text for the final native OG derivative are unavailable in this layout. Never infer them from the article title or a resize URL. |
+| Homepage | A single WebSite identifies the named site. A second Blog entity and a BreadcrumbList would require a distinct identity or a real hierarchy. Labels can overlap and are not a breadcrumb trail. |
+| Article | BlogPosting includes the canonical permalink, mainEntityOfPage, headline, body, language, label text, available image, description, ISO dates and Person byline when provided. WebPage is used for static content. Publisher is omitted because authorship does not establish publisher identity. |
+
+**Descriptions.** Write an individual search description in Blogger. The [public Posts API](https://developers.google.com/blogger/docs/3.0/reference/posts) has no dedicated search-description field. On the sampled blog, posts with only body Microdata lacked a head description and inherited the blog summary in OG. Blog1 can use a post snippet for Microdata. That snippet and the gadget dates are unavailable in the version 2 head. The theme cannot promote body properties into the head, infer reliable `article:published_time` or `article:modified_time` there, or replace a native generic OG description without risking duplication. Check the original HTML, including after automated publishing.
+
+**Imported content.** Simple string guards avoid adding common properties already found in post HTML. A code example can also contain those words. Audit unusual posts manually. Prefer a single article entity. Inspect the real results in [Schema.org](https://validator.schema.org/) and [Google Rich Results Test](https://search.google.com/test/rich-results). Compare previews on WhatsApp, Telegram, LinkedIn and Facebook after each import. Platform caches and supported fields vary.
+
+**Audit.** The HTML auditor also reports duplicate IDs, invalid sharing URLs, conflicting canonical and OG URLs, missing large-card images and narrower preview directives. Check custom robots.txt, agent rules and HTTP headers separately. [Discover and covers](DISCOVER.md) · [Google article guidance](https://developers.google.com/search/docs/appearance/structured-data/article) · [Snippets](https://developers.google.com/search/docs/appearance/snippet) · [BlogPosting](https://schema.org/BlogPosting) · [Open Graph](https://ogp.me/) · [Blogger expressions](https://blogger.googleblog.com/2015/05/adding-new-expressions-to-blogger.html)
 
 ## Configure Blogger before publishing
 

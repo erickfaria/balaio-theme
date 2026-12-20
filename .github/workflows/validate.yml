@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,6 +36,12 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Build local preview
         run: python scripts/build_preview.py
+      - name: Check mobile reading, keyboard and no-script fallbacks
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps --only-shell chromium
+          npm install --prefix "$RUNNER_TEMP/checks" --ignore-scripts --no-audit --no-fund axe-core@4.10.3
+          AXE_CORE="$RUNNER_TEMP/checks/node_modules/axe-core/axe.min.js" python scripts/check_reading.py
       - name: Build clean install package
         run: python scripts/build_release.py --output /tmp/balaio-release
       - name: Check whitespace

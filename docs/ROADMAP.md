@@ -4,7 +4,7 @@
 
 ## Base entregue
 
-A v0.2.0-rc.6 adiciona espaçamento móvel, navegação de Páginas, controles nativos do Designer e leitura de 22px à base minimalista própria. A v0.1.0 anterior tem importação confirmada pelo proprietário. A candidata mantém dois cards e complementa a lista pela paginação nativa quando o Blogger entrega poucos posts; a importação portuguesa da rc.6 e sua home com dez posts foram confirmadas em 12/10/2026.
+A v0.3.0-rc.1 mantém a leitura em 24px e inclui controles de capas, descoberta por marcadores e componentes de escrita técnica. [Testes atuais](VALIDATION.md).
 
 ## Próxima etapa: validar no Blogger
 
@@ -29,5 +29,5 @@ A v0.2.0-rc.6 adiciona espaçamento móvel, navegação de Páginas, controles n
 1. Validar os controles de cores/fontes do código atual no Designer de temas. Logo opcional fica para uma etapa futura.
 2. Imagens em resolução adequada e navegação complementar por assuntos. Avaliar destaques apenas se ajudarem a leitura.
 3. Comentários incorporados e respostas encadeadas com comportamento nativo.
-4. Tempo de leitura, compartilhamento e artigos relacionados, com melhoria progressiva.
+4. Verificar datas reais, resultados dos marcadores e cartões sociais em blogs migrados.
 5. Versão demonstrativa pública e revisão visual com as fontes carregadas. Guias bilíngues de instalação e personalização já estão disponíveis.

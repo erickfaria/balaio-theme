@@ -42,3 +42,9 @@ Confira títulos longos, mídia, tabelas e código em uma largura de celular ap�
 ## Leitura e prévias nas listas
 
 O tema usa Newsreader em 24px com entrelinha de 1,75 no corpo de posts/páginas. H2/H3 seguem o tamanho de leitura selecionado. Evite tamanhos fixos copiados de outros editores, que podem substituir a tipografia do tema. Em posts longos, insira a quebra de expansão nativa do Blogger após a introdução; ela mantém o artigo completo no permalink e pode ajudar a paginação da home. A quantidade máxima na home é uma configuração do Blogger, não um limite do tema. [Editor de posts](https://support.google.com/blogger/answer/154172?hl=pt-BR) · [Instalação](INSTALLATION.md).
+
+[SVG, código, notas e componentes opcionais](EDITORIAL.md) · [Capas](DISCOVER.md) · [Acessibilidade](ACCESSIBILITY.md)
+
+## Exemplo publicado
+
+O [tutorial de ANOVA fatorial no Balaio Científico](https://www.balaiocientifico.com/2026/12/anova-fatorial-no-jamovi-entender.html) combina índice expansível, tabela de dados e código. Abra o artigo no celular para conferir como esses elementos se encaixam na leitura.

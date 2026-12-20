@@ -1,0 +1,47 @@
+<figure>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" width="600" height="180"
+       role="img" aria-labelledby="trend-title" aria-describedby="trend-desc">
+    <title id="trend-title">Três observações</title>
+    <desc id="trend-desc">Os valores sobem de dois para cinco e caem para três.</desc>
+    <path d="M50 120 L300 30 L550 90" stroke="#22614c" stroke-width="4" fill="none"/>
+    <g fill="#202c28" font-size="20" text-anchor="middle">
+      <text x="50" y="150">2</text><text x="300" y="22">5</text><text x="550" y="120">3</text>
+    </g>
+  </svg>
+  <figcaption>Figura 1. Uma pequena amostra para praticar o cálculo da média.</figcaption>
+</figure>
+
+<details class="post-toc">
+  <summary>Neste artigo</summary>
+  <a href="#practice">Prática</a> · <a href="#sources">Fontes</a>
+</details>
+<aside class="balaio-info"><strong>Contexto</strong><p>Cada ponto tem o mesmo peso.</p></aside>
+<aside class="balaio-tip"><strong>Dica</strong><p>Confira a soma antes de dividir.</p></aside>
+<aside class="balaio-warning"><strong>Atenção</strong><p>Um valor ausente é diferente de zero.</p></aside>
+<aside class="balaio-note"><strong>Curiosidade</strong><p>Mudar a ordem mantém a média.</p></aside>
+
+<h2 id="practice">Prática</h2>
+<section class="balaio-exercise" aria-labelledby="task">
+  <h3 id="task">Exercício</h3><p>Calcule a média dos três valores.</p>
+  <details class="balaio-solution">
+    <summary>Mostrar solução</summary>
+    <p>Divida a soma pela quantidade.<sup><a id="ref-1" href="#note-1" role="doc-noteref">1</a></sup></p>
+    <pre tabindex="0"><code class="language-python">values = [2, 5, 3]
+print(sum(values) / len(values))</code></pre>
+    <pre class="balaio-output" tabindex="0"><samp>3.3333333333333335</samp></pre>
+  </details>
+</section>
+
+<h2 id="sources">Fontes</h2>
+<p class="balaio-reference"><cite>Figura 1</cite>. Dados de exemplo deste artigo.</p>
+<p class="balaio-download"><a href="sample.csv" download>Baixar amostra (CSV)</a></p>
+<p class="balaio-book">Leitura recomendada · <a href="book.html"><cite>Guia de estudos</cite></a></p>
+<p class="balaio-video"><a href="lesson.html">Videoaula e transcrição</a></p>
+<ol class="footnotes" role="doc-endnotes">
+  <li id="note-1">Aqui a quantidade é três. <a href="#ref-1" role="doc-backlink" aria-label="Voltar à nota 1">↩</a></li>
+</ol>
+<nav class="collection-nav" aria-label="Capítulos">
+  <a rel="prev" href="previous.html">Capítulo anterior</a>
+  <a href="book.html">Índice</a>
+  <a rel="next" href="next.html">Próximo capítulo</a>
+</nav>

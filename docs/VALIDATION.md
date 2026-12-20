@@ -1,6 +1,38 @@
-# Validação — v0.2.0-rc.18
+# Validação — v0.3.0-rc.1
 
 [English](en/VALIDATION.md) · [Português](VALIDATION.md)
+
+## 0.3.0-rc.1 — 20/12/2026
+
+### Referência pública
+
+Na data da auditoria, o [Balaio Científico](https://www.balaiocientifico.com/) exibia 0.2.0-rc.18. A home, busca, arquivo de dezembro, Contato, quatro artigos e uma variante móvel de artigo retornaram HTTP 200. A canonical móvel coincidiu com a de computador. O OG nativo trouxe título, URL e descrição. Contato tinha descrição no cabeçalho. Os quatro artigos tinham descrição e datePublished em Microdata no corpo, sem descrição individual no cabeçalho. Um deles continha WebP de 1180 px de largura e o Blogger gerou uma URL OG por proxy. Os parâmetros da URL não provam que o original atende ao Discover.
+
+### Testes da candidata
+
+- 47 testes unitários, estrutura XML, verificação limitada de expressões, traduções, links, prévia, pacote e SHA-256. O verificador examina os elementos da expressão e o balanceamento de delimitadores. Somente o Blogger pode confirmar a compilação e a disponibilidade dos dados.
+- Chromium 156 local e 151 no Actions. Com requisições externas interceptadas, 10 exemplos × 2 idiomas × 2 modos de JavaScript × 6 larguras geraram 240 verificações de transbordamento e leitura em 24px. Larguras de 320, 375, 390, 768, 1024 e 1440 pixels CSS. Casos de ciência, Python e outras oito linguagens, SVG inicial, texto sem imagem, WebP, iframe simulado, tabela extensa, série, página estática e HTML típico do WordPress.
+- Abertura por teclado, permissão e recusa de cópia simuladas, impressão, paginação da home curta e consulta simulada de marcador com links inválidos, duplicados e falha de rede. Após os ajustes de foco em blocos com rolagem, o axe-core 4.10.3 encontrou zero violações nas regras selecionadas em 13 prévias móveis. Veja as [verificações manuais](ACCESSIBILITY.md).
+- Uma **amostra HTML escrita manualmente** com os campos previstos de BlogPosting passou no teste de resultados avançados do Google com um artigo válido. O Schema.org apontou zero erros e zero avisos. Esses resultados valem só para o exemplo, que usou valores fictícios sem o compilador do Blogger.
+- [Comparação de componentes](PERFORMANCE.md) registra os custos em bytes.
+
+### Antes da versão estável
+
+Importe os dois XMLs em blogs de teste separados. Confira gadgets salvos, configuração de robôs e Analytics, variantes móveis, datas, resumos, cards sem imagem e com imagens pequenas, marcadores, links vizinhos e entrega do contato. Audite metadados nativos e do conteúdo publicado. Repita as duas validações de dados estruturados nas URLs reais e confira os compartilhamentos. Teste leitor de tela e zoom. Colete métricas reais por dispositivo quando houver dados. Importação da candidata, coleta de eventos, cache social, Discover, Lighthouse e desempenho em produção seguem sem confirmação.
+
+### Reproduzir em um checkout de desenvolvimento
+
+Use um ambiente virtual. Playwright e axe-core são exclusivos dos testes de navegador. O teste intercepta o tráfego de rede, inclusive fontes. Defina CHROMIUM com o caminho de um executável local para pular a instalação do navegador.
+
+```sh
+make check
+make preview
+python3 scripts/compare_weight.py 626ab4d
+python3 -m pip install playwright==1.62.0
+python3 -m playwright install --only-shell chromium
+npm install --prefix ./dist/checks --ignore-scripts --no-audit --no-fund axe-core@4.10.3
+AXE_CORE=dist/checks/node_modules/axe-core/axe.min.js python3 scripts/check_reading.py
+```
 
 ## rc.18 — Fontes menores e scripts sob demanda — 27/11/2026
 
@@ -10,7 +42,7 @@
 - O Google Fonts respondeu com 132.000 bytes para o WOFF2 latino anterior da Newsreader e 57.952 bytes para a variante de tamanho óptico 24. A reprodução móvel usou 106.208 bytes de fontes com essa variante, ante 180.256. A 390 px, os blocos medidos de títulos, parágrafo e corpo tiveram as mesmas alturas. O eixo óptico pode alterar o desenho dos caracteres em outros tamanhos.
 - A remoção dos dois scripts ociosos da home observada da rc.17 simulou economia de 10.467 bytes brutos e 2.988 bytes em gzip. A comparação usa compressão local do mesmo HTML. O include de GA4 é idêntico ao da rc.17.
 
-O proprietário confirmou a importação portuguesa da rc.17, e o site público exibiu a home e um artigo da amostra. A nova importação da rc.18 no Blogger, a migração de gadgets, os eventos de Analytics e as medições de carregamento em produção ainda precisam de conferência. [Instalação e atualização](RELEASE.md).
+Uma conferência pública posterior confirmou a rc.18 em português na home, artigo, busca e contato. A tag nativa do Analytics estava presente. A conferência pública não verificou a migração interna dos gadgets nem a coleta de eventos.
 
 ## rc.17 — Menu nativo, leitura e SEO — 27/11/2026
 

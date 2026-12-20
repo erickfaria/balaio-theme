@@ -54,3 +54,7 @@ Markup, estilos e modelos próprios do formulário são MIT. O widget usa a inte
 ## Google Analytics opcional — rc.16
 
 O tema usa o include nativo `google-analytics`, somente com ID configurado no Blogger. O código e o serviço Google são fornecidos pela plataforma, não copiados nem distribuídos sob MIT neste repositório. A ativação acrescenta rastreamento e requisições externas. [Origem, configuração e limites](ANALYTICS.md).
+
+## Testes de desenvolvimento
+
+[Playwright](https://github.com/microsoft/playwright-python) (Apache-2.0), [Chromium](https://www.chromium.org/chromium-projects/) e [axe-core](https://github.com/dequelabs/axe-core) (MPL-2.0) rodam apenas em desenvolvimento. O WebP da prévia é arte própria MIT. O XML de instalação dispensa as bibliotecas de teste e a imagem de demonstração.

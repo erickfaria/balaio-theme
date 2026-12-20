@@ -16,11 +16,11 @@
 
 Na home, as duas primeiras publicações da página recebem o formato de card. Não há seleção manual por enquanto. Os posts seguintes aparecem uma única vez na lista. Busca, marcadores e arquivos usam apenas a lista comum. A continuação automática é exclusiva da home; veja [HOME.md](HOME.md) para meta de posts, limite de requisições e como desativá-la.
 
-Se houver menos de dois posts, os cards exibem somente os disponíveis. Posts sem miniatura preservam título, resumo e autoria. Para mudar a quantidade, mantenha os limites dos dois loops coerentes no widget Blog: os cards usam `index < 2`, a lista começa em `index >= 2` e o título da lista aparece em `index == 2`.
+Se houver menos de dois posts, os cards exibem somente os disponíveis. Posts sem miniatura preservam título, resumo e autoria. Para mudar a quantidade, mantenha os limites dos dois loops coerentes no widget Blog: os cards usam `index < 2`, a lista começa em `index >= 2` e o título da lista aparece em `data:posts.size > 2`.
 
 ## Controles nativos de cores e fontes
 
-A v0.2.0-rc.7 inclui controles em **Tema → Personalizar → Avançado**, usando [variáveis de cor e fonte documentadas pelo Blogger](https://support.google.com/blogger/answer/46871?hl=en). Importe o XML atualizado primeiro em um blog de teste. Estes controles ainda precisam de confirmação no Designer publicado. Eles não existem na v0.1.0 estável anterior.
+A v0.3.0-rc.1 inclui controles em **Tema → Personalizar → Avançado**, usando [variáveis de cor e fonte documentadas pelo Blogger](https://support.google.com/blogger/answer/46871?hl=en). Importe o XML atualizado primeiro em um blog de teste. Estes controles ainda precisam de confirmação no Designer publicado. Eles não existem na v0.1.0 estável anterior.
 
 Os controles abrangem fundo da página, textos principal e secundário, links/botões, divisórias, superfícies pastel verde e areia, fonte da interface e fonte de posts/páginas. Escolha fundos claros e texto escuro. A paleta padrão passa na verificação de contraste mínimo de 4,5:1 para texto comum sobre as três superfícies de leitura/cards. Cores personalizadas precisam de nova conferência de contraste.
 
@@ -60,10 +60,17 @@ Em telas de até 800px, cabeçalho e apresentação usam espaçamento menor. Nã
 
 ## Fim dos posts e páginas
 
-A rc.7 recomendada oculta a lateral de todas as páginas e mostra apenas Denunciar abuso num rodapé compacto. O último pacote publicado v0.2.0-rc.4 ainda mantém a lateral nas listagens. Gadgets herdados de Perfil, Atribuição, BlogSearch, BlogArchive, FeaturedPost e ReportAbuse ficam ocultos pelo CSS. Remova os gadgets antigos no Layout se o Blogger os preservar após importar, para eliminar também seu HTML. Selecione Contato e Privacidade no gadget Páginas do topo. Os avisos de licença permanecem no código e na distribuição. Importe novamente o XML atualizado para aplicar estas mudanças; o pacote estável v0.1.0 mantém o rodapé original.
+O layout público mantém o rodapé compacto com Denunciar abuso. Confira os gadgets mantidos no Layout após a migração.
 
 O padrão de leitura é 24px com entrelinha de 1,75. Configurações salvas no Designer podem preservar um tamanho anterior: selecione 24px em **Fonte de posts e páginas** após importar, se necessário.
 
 ## Busca e espaços
 
 A lupa fica ao lado do título em todas as larguras. Toque/clique nela ou use Enter/Espaço para abrir; Tab alcança o campo e Enter envia a busca nativa. Acione a lupa novamente para fechar. Na rc.10, o campo abre à esquerda, na mesma linha da lupa, com uma seta discreta para enviar. No celular, o nome cede seu espaço à busca enquanto ela está aberta; fechar restaura o nome sem deslocar o conteúdo. A transição breve respeita a preferência por movimento reduzido. O controle usa `details/summary`, sem JavaScript adicional. `.search` define a largura máxima do campo aberto; `.intro` e `.content-grid` controlam o intervalo antes das publicações. As margens nativas de `#introduction` e do gadget são zeradas para evitar espaço duplicado.
+
+## Recursos opcionais de leitura
+
+- Em `<b:with var='showThumbnails' value='true'>`, troque `true` por `false` no bloco card para retirar as imagens das listas e dos relacionados. Imagens do artigo e compartilhamento nativo permanecem.
+- Remova apenas a meta tag `max-image-preview:large` para herdar o tamanho padrão de prévia. Mantenha `all-head-content`. [Discover](DISCOVER.md)
+- Remova a chamada ao include `relatedPosts` para manter só o link nativo do assunto. Remova a chamada `readingTools` para desligar estimativa, exibição da atualização e controles de código. Guarde as definições para facilitar a restauração.
+- As [classes editoriais](EDITORIAL.md) são opcionais. [Acessibilidade](ACCESSIBILITY.md) cobre cores, teclado e zoom.

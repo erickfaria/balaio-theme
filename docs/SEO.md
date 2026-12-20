@@ -11,7 +11,20 @@ O tema fornece uma base técnica. Posição, indexação e citações também de
 - Identifica o conteúdo visível dos artigos com microdados schema.org `BlogPosting`: título, autor, corpo e permalink. Páginas estáticas usam `WebPage`. Essa abordagem dispensa montar JSON com texto não escapado de posts. Não inventa datas, avaliações, organização ou credenciais editoriais.
 - Oferece links HTML, leitura responsiva e imagens decorativas dos cards com alt vazio, dimensões e decodificação assíncrona. Imagens informativas dentro dos posts ainda precisam de texto alternativo escrito por você.
 
-O Google aceita microdados de artigos e recomenda propriedades corretas e aplicáveis. A marcação atual é parcial: datas de publicação/alteração e imagens representativas em alta resolução dependem de campos do Blogger verificados antes de serem adicionadas. Valide a página **publicada** no [Rich Results Test](https://search.google.com/test/rich-results) e inspecione no Search Console. XML válido não comprova que o Blogger renderiza a marcação corretamente. [Documentação de artigos](https://developers.google.com/search/docs/appearance/structured-data/article).
+## Responsabilidades e limites da plataforma
+
+| Local | Origem e comportamento |
+| --- | --- |
+| Cabeçalho | O único `all-head-content` do Blogger fornece canonical, descrições configuradas, feeds, controles de robôs e OG nativo de título, URL, descrição e imagem quando presente. A indexação de buscas, marcadores e arquivos permanece nas configurações do Blogger. |
+| Compartilhamento | O Balaio fornece tipo e nome do site no OG, localidade quando há idioma e país, título, descrição configurada e cartão Twitter. Uma capa reconhecida que não seja vídeo pode gerar cartão grande. Este layout não fornece dimensões nem alt da imagem OG final. Não use o título ou a URL de redimensionamento para adivinhar esses dados. |
+| Início | Uma entidade WebSite identifica o site pelo nome. Blog separado e BreadcrumbList exigiriam identidade distinta ou hierarquia real. Marcadores podem se sobrepor e não constituem uma trilha hierárquica. |
+| Artigo | BlogPosting inclui URL canônica, mainEntityOfPage, título, corpo, idioma, texto dos marcadores, imagem disponível, descrição, datas ISO e autoria Person quando fornecida. Páginas estáticas usam WebPage. A autoria não determina o responsável pela publicação, então publisher foi omitido. |
+
+**Descrições.** Escreva uma descrição de pesquisa individual no Blogger. A [API pública de posts](https://developers.google.com/blogger/docs/3.0/reference/posts) não tem campo específico para ela. Nos artigos observados com Microdata apenas no corpo, faltava a descrição no cabeçalho e o OG herdava o resumo do blog. O Blog1 pode usar um trecho do artigo nos microdados. Esse trecho e as datas do gadget não estão disponíveis no cabeçalho do layout versão 2. O tema não consegue transferir propriedades do corpo para o cabeçalho, inferir `article:published_time` e `article:modified_time` ali ou substituir o OG nativo genérico sem risco de duplicação. Confira o HTML inicial, inclusive após publicar por automação.
+
+**Conteúdo importado.** Verificações textuais evitam adicionar propriedades comuns já presentes no HTML do artigo. Um exemplo de código também pode conter essas palavras. Confira casos incomuns manualmente. Prefira uma única entidade de artigo. Teste a URL real no [Schema.org](https://validator.schema.org/) e no [teste do Google](https://search.google.com/test/rich-results). Compare as prévias no WhatsApp, Telegram, LinkedIn e Facebook após a importação. Cache e suporte variam entre plataformas.
+
+**Auditoria.** O auditor também aponta IDs duplicados, URLs inválidas de compartilhamento, divergência entre canonical e OG, cartões grandes sem imagem e regras de prévia mais restritivas. Confira robots.txt, regras por agente e cabeçalhos HTTP separadamente. [Discover e capas](DISCOVER.md) · [Artigos no Google](https://developers.google.com/search/docs/appearance/structured-data/article) · [Snippets](https://developers.google.com/search/docs/appearance/snippet) · [BlogPosting](https://schema.org/BlogPosting) · [Open Graph](https://ogp.me/) · [Expressões do Blogger](https://blogger.googleblog.com/2015/05/adding-new-expressions-to-blogger.html)
 
 ## Configure o Blogger antes de publicar
 

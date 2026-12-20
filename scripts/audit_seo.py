@@ -18,6 +18,8 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.in_head = False
         self.element_ids = set()
+        self.duplicate_ids = set()
+        self.social = {}
         self.capture = None
         self.titles = []
         self.headings = []
@@ -32,6 +34,8 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = {key: value or '' for key, value in attrs}
         if attrs.get('id'):
+            if attrs['id'] in self.element_ids:
+                self.duplicate_ids.add(attrs['id'])
             self.element_ids.add(attrs['id'])
         if tag == 'html':
             self.lang = attrs.get('lang', '')
@@ -45,6 +49,9 @@ class Page(HTMLParser):
             self.canonicals.append(attrs.get('href', ''))
         if self.in_head and tag == 'meta':
             name = attrs.get('name', '').lower()
+            key = attrs.get('property', name).lower()
+            if key.startswith(('og:', 'article:', 'twitter:')):
+                self.social.setdefault(key, []).append(attrs.get('content', '').strip())
             if name == 'description':
                 self.descriptions.append(attrs.get('content', ''))
             if name in ('robots', 'googlebot', 'bingbot', 'duckduckbot', 'oai-searchbot'):
@@ -67,6 +74,14 @@ class Page(HTMLParser):
             self.in_head = False
 
 
+def absolute_url(value):
+    try:
+        url = urlsplit(value)
+        return url.scheme in ('https', 'http') and bool(url.hostname) and not re.search(r'\s', value)
+    except ValueError:
+        return False
+
+
 def audit(html, x_robots=()):
     page = Page()
     page.feed(html)
@@ -82,8 +97,22 @@ def audit(html, x_robots=()):
         errors.append('Expected one nonempty document title.')
     if len(page.canonicals) != 1:
         errors.append('Expected one canonical URL.')
-    elif urlsplit(page.canonicals[0]).scheme not in ('https', 'http') or not urlsplit(page.canonicals[0]).netloc:
+    elif not absolute_url(page.canonicals[0]):
         errors.append('Canonical URL must be absolute HTTP(S).')
+    if page.duplicate_ids:
+        errors.append('Duplicate HTML IDs: ' + ', '.join(sorted(page.duplicate_ids)))
+    for key, values in page.social.items():
+        if len(values) > 1 and not key.startswith('og:image'):
+            errors.append(f'Duplicate {key}.')
+        if not all(values):
+            warnings.append(f'Empty {key}.')
+        if key in ('og:url', 'og:image', 'twitter:image') and not all(map(absolute_url, values)):
+            errors.append(f'{key} must use absolute HTTP(S) URLs.')
+    if page.social.get('og:url') and page.social['og:url'] != page.canonicals:
+        errors.append('og:url differs from canonical.')
+    if page.social.get('twitter:card') == ['summary_large_image'] and not (
+            page.social.get('twitter:image') or page.social.get('og:image')):
+        errors.append('Large card has no image.')
     if len(page.descriptions) > 1:
         errors.append('Duplicate meta descriptions.')
     if not page.descriptions or not page.descriptions[0].strip():
@@ -100,10 +129,16 @@ def audit(html, x_robots=()):
         except ValueError:
             errors.append('Invalid JSON-LD syntax.')
     controls = page.robots + [{'agent': 'HTTP X-Robots-Tag', 'content': value} for value in x_robots]
+    previews = set()
     for control in controls:
+        previews.update(re.findall(r'max-image-preview\s*:\s*(large|none|standard)\b',
+                                   control['content'].lower()))
+
         if re.search(r'\b(noindex|none|nosnippet)\b|max-snippet\s*:\s*0\b', control['content'], re.I):
             warnings.append(f"Review search restriction ({control['agent']}): {control['content']}")
-    return {'title': page.titles, 'canonical': page.canonicals, 'description': page.descriptions,
+    if 'large' in previews and len(previews) > 1:
+        warnings.append('Review narrower image preview directives and their crawler scope.')
+    return {'social': page.social, 'title': page.titles, 'canonical': page.canonicals, 'description': page.descriptions,
             'h1': page.headings, 'language': page.lang, 'microdata_types': page.schemas,
             'json_ld_blocks': len(page.json_ld), 'missing_core_widgets': missing_core, 'robots': controls, 'errors': errors, 'warnings': warnings}
 
@@ -141,6 +176,8 @@ def compare_mobile(desktop, mobile):
             errors.append('Desktop and mobile document titles differ.')
         if desktop['description'] != mobile['description']:
             errors.append('Desktop and mobile meta descriptions differ.')
+        if desktop['social'] != mobile['social']:
+            errors.append('Desktop and mobile sharing metadata differ.')
     return {'desktop': desktop, 'mobile': mobile, 'comparison_errors': errors}
 
 

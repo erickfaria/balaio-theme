@@ -3,16 +3,39 @@
 <html xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr' b:version='2' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale'>
   <head>
     <meta charset='UTF-8'/>
-    <meta content='0.2.0-rc.18' name='balaio-version'/>
+    <meta content='0.3.0-rc.1' name='balaio-version'/>
     <meta content='width=device-width, initial-scale=1' name='viewport'/>
     <title><b:if cond='(data:blog.pageType == "item" or data:blog.pageType == "static_page") and data:blog.pageName and data:blog.title'><data:blog.pageName/> | <data:blog.title/><b:else/><data:blog.pageTitle/></b:if></title>
     <b:include data='blog' name='all-head-content'/>
+    <!-- Blogger owns canonical, description, robots policy and OG title, URL, description and image. -->
+    <b:if cond='data:blog.title'><meta expr:content='data:blog.title' property='og:site_name'/></b:if>
+    <b:if cond='data:blog.locale.language and data:blog.locale.country'>
+      <meta expr:content='data:blog.locale.language + "_" + data:blog.locale.country' property='og:locale'/>
+    </b:if>
+    <meta expr:content='data:blog.pageType == "item" ? "article" : "website"' property='og:type'/>
+    <b:if cond='data:blog.pageType == "item" and not data:blog.isPrivateBlog'>
+      <!-- Remove this one tag to leave the default preview size unchanged. -->
+      <meta content='max-image-preview:large' name='robots'/>
+    </b:if>
+    <b:if cond='data:blog.pageType == "item" or data:blog.pageType == "static_page"'>
+      <b:if cond='data:blog.pageName'><meta expr:content='data:blog.pageName' name='twitter:title'/></b:if>
+      <b:if cond='data:blog.metaDescription'>
+        <meta expr:content='data:blog.metaDescription' name='twitter:description'/>
+      </b:if>
+      <!-- Use Blogger's resolved cover. Never request a larger derivative or a site-wide logo. -->
+      <b:if cond='data:view.featuredImage and not data:view.featuredImage.isYoutube and not (data:blog.postImageUrl contains ".svg")'>
+        <meta content='summary_large_image' name='twitter:card'/>
+        <meta expr:content='data:view.featuredImage' name='twitter:image'/>
+      <b:else/>
+        <meta content='summary' name='twitter:card'/>
+      </b:if>
+    </b:if>
     <link href='https://fonts.googleapis.com' rel='preconnect'/>
     <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
     <!-- Pin Newsreader's optical size to 24 to request a smaller variable-weight font. -->
     <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400..750&amp;family=Newsreader:opsz,wght@24,400..700&amp;display=swap' rel='stylesheet'/>
     <b:skin><![CDATA[
-/* Balaio v0.2.0-rc.18 — código original, MIT. Inter e Newsreader: SIL OFL 1.1.
+/* Balaio v0.3.0-rc.1 — código original, MIT. Inter e Newsreader: SIL OFL 1.1.
    Edite as variáveis abaixo para personalizar a identidade do blog. */
 /* Controles do Designer do Blogger.
 <Variable name="papercolor" description="Fundo da página" type="color" default="#fffefb" value="#fffefb"/>
@@ -65,7 +88,7 @@ img {
 button,input {
   font:inherit;
 }
-a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible {
+:focus-visible {
   outline:3px solid var(--accent);
   outline-offset:4px;
 }
@@ -463,8 +486,11 @@ body#layout .navigation .navbar {
   display:block;
   width:100%;
   aspect-ratio:4/3;
-  object-fit:cover;
+  object-fit:scale-down;
   border-radius:2px;
+}
+.post-summary,.meta,.section-title {
+  overflow-wrap:anywhere;
 }
 .post-summary {
   color:var(--muted);
@@ -502,7 +528,7 @@ body#layout .navigation .navbar {
   flex-wrap:wrap;
   gap:8px;
   font-size:12px;
-  margin:12px 0;
+  margin:8px 0;
   text-transform:uppercase;
   letter-spacing:.06em;
 }
@@ -515,8 +541,40 @@ body#layout .navigation .navbar {
 .site-footer a {
   color:inherit;
 }
+.related {
+  margin-top:32px;
+  font-size:16px;
+}
+.related summary {
+  cursor:pointer;
+  font-weight:600;
+  padding-block:10px;
+}
+.related ul {
+  padding:0;
+  list-style:none;
+  margin:0;
+}
+.related img {
+  flex:none;
+  height:60px;
+  object-fit:scale-down;
+}
+.related a,.pager a,.labels a {
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  min-height:36px;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+.related a,.pager a {
+  min-height:44px;
+  padding-block:6px;
+}
 .pager {
   display:flex;
+  flex-wrap:wrap;
   justify-content:space-between;
   gap:16px;
   margin-top:36px;
@@ -613,10 +671,43 @@ body#layout .navigation .navbar {
   margin:4px 0 18px;
   color:var(--muted);
 }
-.post-body :is(h2,h3,h4)[id] {
-  scroll-margin-top:24px;
+/* Optional editorial blocks. The visible heading conveys the meaning without color. */
+.post-body :is(.balaio-info,.balaio-tip,.balaio-note,.balaio-warning,.balaio-exercise,.balaio-solution) {
+  margin:1.25em 0;
+  padding:.6em .9em;
+  border-inline-start:3px solid var(--accent);
+  background:var(--wash);
 }
-.post-body h2,.post-body h3 {
+.post-body :is(.balaio-warning,.balaio-exercise) {
+  background:var(--card-sand);
+  border-color:var(--ink);
+}
+.post-body :is(aside,.balaio-exercise,.balaio-solution) > p {
+  margin:.35em 0;
+}
+.post-body :is(.balaio-reference,.balaio-book,.balaio-video,.balaio-download,.footnotes,[role="doc-endnotes"]) {
+  margin:1.5em 0;
+  border-block-start:1px solid var(--line);
+  padding-top:1em;
+  font:var(--interface-font);
+  line-height:1.65;
+}
+.post-body summary {
+  cursor:pointer;
+  min-height:36px;
+}
+.post-body :target {
+  scroll-margin-block:1.5em;
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+.post-body :is(sup,.footnotes) a {
+  display:inline-block;
+  min-width:24px;
+  min-height:24px;
+  text-align:center;
+}
+.post-body :is(h2,h3,h4,h5,h6) {
   line-height:1.3;
   margin-top:1.8em;
 }
@@ -629,12 +720,21 @@ body#layout .navigation .navbar {
 .post-body a {
   text-decoration:underline;
 }
+/* Constrain standalone diagrams, never nested SVG symbols or inline icons. */
+.post-body > svg[viewBox],.post-body figure > svg[viewBox],.post-body svg.balaio-diagram {
+  max-width:100%;
+  height:auto;
+}
+.post-body :is(figure,.wp-caption,.separator) {
+  max-width:100%;
+  margin-inline:0;
+}
 .post-body img {
+  max-width:100%;
   height:auto;
 }
 .post-body figure {
-  max-width:100%;
-  margin:24px 0;
+  margin-block:24px;
 }
 .post-body figcaption {
   color:var(--muted);
@@ -661,19 +761,57 @@ body#layout .navigation .navbar {
   max-width:100%;
 }
 .post-body blockquote {
-  border-left:3px solid var(--accent);
+  border-inline-start:3px solid var(--accent);
   margin:24px 0;
   padding:4px 24px;
   color:var(--muted);
 }
+.post-body pre,.post-body code,.post-body samp {
+  font-family:ui-monospace,"Liberation Mono",monospace;
+}
 .post-body pre {
   overflow:auto;
+  max-width:100%;
   background:var(--wash);
-  padding:20px;
-  font:14px/1.6 monospace;
+  padding:16px;
+  font-size:16px;
+  line-height:1.6;
+  tab-size:4;
+  white-space:pre;
+  overflow-wrap:normal;
 }
-.post-body code {
-  font-family:monospace;
+.post-body pre code {
+  font:inherit;
+  white-space:inherit;
+}
+.post-body :is(pre.balaio-output,pre:has(> samp)) {
+  background:var(--card-sand);
+  border-inline-start:3px solid var(--muted);
+}
+.code-tools {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:4px 10px;
+  background:var(--wash);
+  padding:6px 16px 0;
+  font:var(--interface-font);
+  font-size:14px;
+}
+.code-tools + pre {
+  margin-top:0;
+}
+.code-tools span {
+  margin-inline-start:auto;
+}
+.code-tools button {
+  background:var(--paper);
+  border:1px solid currentColor;
+  color:var(--accent);
+  border-radius:6px;
+  min-height:40px;
+  padding:6px 10px;
+  cursor:pointer;
 }
 .post-body table {
   display:block;
@@ -891,7 +1029,28 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
   }
 }
 @media print {
-  .masthead,.site-footer,.pager,.comments,.skip {
+  .masthead,.site-footer,.pager,.comments,.skip,.code-tools,.related,.collection-nav {
+    display:none!important;
+  }
+  .post-body pre {
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    overflow:visible;
+    font-size:10pt;
+  }
+  .post-body table {
+    display:table;
+    table-layout:fixed;
+    width:100%;
+    font-size:10pt;
+  }
+  .post-body :is(h2,h3,h4,figcaption) {
+    break-after:avoid;
+  }
+  .post-body :is(figure,blockquote,tr) {
+    break-inside:avoid;
+  }
+  .post-body .video {
     display:none;
   }
   .content-grid {
@@ -999,6 +1158,12 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
                 <b:if cond='data:blog.url != data:blog.homepageUrl'><h1 class='section-title'><data:blog.pageTitle/></h1></b:if>
                 <b:if cond='data:posts.empty'><p class='empty'>Nenhuma publicação encontrada. <a expr:href='data:blog.homepageUrl'>Voltar ao início</a>.</p></b:if>
                 <b:if cond='data:blog.url == data:blog.homepageUrl'>
+                  <b:if cond='data:blog.title'>
+                    <div itemscope='itemscope' itemtype='https://schema.org/WebSite'>
+                      <meta expr:content='data:blog.title' itemprop='name'/>
+                      <link expr:href='data:blog.canonicalHomepageUrl' itemprop='url'/>
+                    </div>
+                  </b:if>
                   <b:if cond='not data:posts.empty'><h2 class='section-title'>Últimas publicações</h2></b:if>
                   <div class='opening-cards'>
                     <b:loop index='index' values='data:posts' var='post'>
@@ -1201,11 +1366,26 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
                     </span>
                   </b:if>
                 <b:else/><span><data:post.author/></span></b:if>
-                <span><data:post.timestamp/></span>
+                <b:if cond='data:blog.pageType == "item" and data:post.timestampISO8601'>
+                  <time expr:datetime='data:post.timestampISO8601'>
+                    <b:if cond='not (data:post.body contains "datePublished")'><b:attr name='itemprop' value='datePublished'/></b:if>
+                    <data:post.timestamp/>
+                  </time>
+                <b:else/><span><data:post.timestamp/></span></b:if>
               </div>
             </b:includable>
             <b:includable id='labels' var='post'>
-              <b:if cond='data:post.labels'><div class='labels'><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url' rel='tag'><data:label.name/></a></b:loop></div></b:if>
+              <b:if cond='data:post.labels'>
+                <div class='labels'>
+                  <b:loop values='data:post.labels' var='label'>
+                    <a expr:href='data:label.url' rel='tag'>
+                      <b:if cond='data:blog.pageType == "item"'>
+                        <span itemprop='articleSection'><data:label.name/></span>
+                      <b:else/><data:label.name/></b:if>
+                    </a>
+                  </b:loop>
+                </div>
+              </b:if>
             </b:includable>
             <b:includable id='card' var='post'>
               <article class='post-card'>
@@ -1215,31 +1395,220 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
                   <p class='post-summary'><data:post.snippet/></p>
                   <b:include data='post' name='metadata'/>
                 </div>
-                <b:if cond='data:post.thumbnailUrl'>
-                  <b:with value='resizeImage(data:post.thumbnailUrl, 320, "4:3")' var='small'>
-                    <b:with value='resizeImage(data:post.thumbnailUrl, 640, "4:3")' var='large'>
-                      <a class='post-image-link' expr:href='data:post.url' tabindex='-1' aria-hidden='true'>
-                        <img alt='' class='post-image' expr:src='data:post.thumbnailUrl' loading='lazy' decoding='async' width='640' height='480'>
-                          <b:if cond='data:small and data:large and data:small != data:large'>
-                            <b:attr name='srcset' expr:value='data:small + " 320w, " + data:large + " 640w"'/>
-                            <b:attr name='sizes' value='auto, (max-width: 600px) 240px, (max-width: 1144px) 45vw, 515px'/>
-                          </b:if>
-                        </img>
-                      </a>
+                <!-- Disable at render time so hidden thumbnails cost no requests. -->
+                <b:with var='showThumbnails' value='true'>
+                  <b:if cond='data:showThumbnails and (data:post.firstImageUrl or data:post.thumbnailUrl)'>
+                    <b:with var='cover' value='data:post.firstImageUrl ? data:post.firstImageUrl : data:post.thumbnailUrl'>
+                      <b:with value='resizeImage(data:cover, 320)' var='small'>
+                        <b:with value='resizeImage(data:cover, 640)' var='large'>
+                          <a class='post-image-link' expr:href='data:post.url' tabindex='-1' aria-hidden='true'>
+                            <img alt='' class='post-image' expr:src='data:cover' expr:loading='data:post.id == data:posts.first.id ? "eager" : "lazy"' decoding='async' width='640' height='480'>
+                              <b:if cond='data:small and data:large and data:small != data:large'>
+                                <b:attr name='srcset' expr:value='data:small + " 320w, " + data:large + " 640w"'/>
+                                <b:if cond='data:post.id == data:posts.first.id'>
+                                  <b:attr name='sizes' expr:value='data:blog.url == data:blog.homepageUrl ? "(max-width: 600px) 240px, (max-width: 1144px) 45vw, 515px" : "(max-width: 480px) 240px, 180px"'/>
+                                <b:else/>
+                                  <b:attr name='sizes' value='auto, (max-width: 600px) 240px, 180px'/>
+                                </b:if>
+                              </b:if>
+                            </img>
+                          </a>
+                        </b:with>
+                      </b:with>
                     </b:with>
-                  </b:with>
-                </b:if>
+                  </b:if>
+                </b:with>
               </article>
+            </b:includable>
+            <b:includable id='readingTools'>
+              <script id='reading-tools' type='text/javascript'
+                      data-minutes='min de leitura' data-updated='Atualizado em'
+                      data-copy='Copiar código' data-ok='Copiado' data-error='Selecione e copie o código manualmente.'>//<![CDATA[
+(() => {
+  'use strict';
+  const script = document.currentScript;
+  const article = script.closest('.article');
+  if (!article) return;
+  const body = article.querySelector('.post-body');
+  const meta = article.querySelector(':scope > .meta');
+  const labels = script.dataset;
+  const element = (tag, text) => {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    return node;
+  };
+
+  if (meta && !body.querySelector('.reading-time')) {
+    const text = body.textContent;
+    const word = /\S+/g;
+    let count = 0;
+    while (word.test(text)) count++;
+    if (count) meta.append(element('span', Math.ceil(count / 200) + ' ' + labels.minutes));
+  }
+  // Suppress same-day edits, missing values and updates already shown by the author.
+  const published = meta && meta.querySelector('time[datetime]');
+  const modified = article.querySelector(':scope > meta[itemprop="dateModified"]');
+  if (published && modified && !body.querySelector('time[itemprop="dateModified"],.balaio-update')) {
+    const date = new Date(modified.content);
+    if (date - Date.parse(published.dateTime) >= 86400000) {
+      const time = element('time', labels.updated + ' ' + date.toLocaleDateString(document.documentElement.lang || undefined));
+      time.dateTime = modified.content;
+      meta.append(time);
+    }
+  }
+
+  // Older imports often omit a keyboard stop for scrollable content.
+  for (const box of body.querySelectorAll('pre,table')) {
+    if (!box.hasAttribute('tabindex')) box.tabIndex = 0;
+  }
+  for (const pre of body.querySelectorAll('pre')) {
+    const code = pre.querySelector(':scope > code');
+    if (!code || pre.matches('.balaio-output') || pre.querySelector('button')) continue;
+    const language = code.dataset.language || pre.dataset.language ||
+      (/(?:^|\s)lang(?:uage)?-([\w.+#-]+)/i.exec(code.className + ' ' + pre.className) || [])[1];
+    const bar = element('div', language || '');
+    bar.className = 'code-tools';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      const status = element('span', '');
+      status.setAttribute('role', 'status');
+      const copy = element('button', labels.copy);
+      copy.type = 'button';
+      let timer;
+      copy.addEventListener('click', async () => {
+        clearTimeout(timer);
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          status.textContent = labels.ok;
+        } catch (_) {
+          status.textContent = labels.error;
+        }
+        timer = setTimeout(() => { status.textContent = ''; }, 3500);
+      });
+      bar.append(status, copy);
+    }
+    if (language || bar.children.length) pre.before(bar);
+  }
+})();
+              //]]></script>
+            </b:includable>
+            <b:includable id='relatedPosts'>
+              <script id='related-posts' type='text/javascript'>//<![CDATA[
+(() => {
+  'use strict';
+  const article = document.currentScript.closest('.article');
+  if (!article) return;
+  // One native label page, requested only when the reader opens the disclosure.
+  const related = article.querySelector(':scope > .related');
+  if (!related || !window.fetch || !window.AbortController) return;
+  function local(path) {
+    if (!path) return null;
+    try {
+      const url = new URL(path, location.href);
+      return url.origin === location.origin && /^https?:$/.test(url.protocol) ? url : null;
+    } catch (_) { return null; }
+  }
+  related.addEventListener('toggle', async () => {
+    if (!related.open || related.dataset.requested) return;
+    const url = local(related.querySelector('a').href);
+    if (!url || !url.pathname.startsWith('/search/label/')) return;
+    related.dataset.requested = 'true';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    const list = related.querySelector('ul');
+    list.setAttribute('aria-busy', 'true');
+    try {
+      url.searchParams.set('max-results', '6');
+      const response = await fetch(url, {signal:controller.signal, credentials:'omit', redirect:'error'});
+      if (!response.ok) return;
+      const source = document.createElement('template');
+      source.innerHTML = await response.text();
+      const seen = new Set([location.pathname]);
+      for (const link of article.querySelectorAll('.pager a,.post-body nav a')) seen.add(link.pathname);
+      for (const card of source.content.querySelectorAll('#Blog1 .post-card')) {
+        const title = card.querySelector('h2 a');
+        const target = title && local(title.getAttribute('href'));
+        if (!target || seen.has(target.pathname) || !title.textContent.trim()) continue;
+        seen.add(target.pathname);
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.textContent = title.textContent;
+        link.href = target.href;
+        const image = card.querySelector('img.post-image');
+        if (image) {
+          try {
+            const small = (image.getAttribute('srcset') || '').match(/^([^\s,]+) 320w,/);
+            const path = small ? small[1] : image.getAttribute('src');
+            const src = new URL(path, url);
+            if (path && src.protocol === 'https:') {
+              const thumb = document.createElement('img');
+              Object.assign(thumb, {alt:'', width:80, height:60, loading:'lazy', decoding:'async'});
+              thumb.referrerPolicy = 'no-referrer';
+              thumb.src = src.href;
+              link.prepend(thumb);
+            }
+          } catch (_) { /* Keep the text link. */ }
+        }
+        item.append(link);
+        list.append(item);
+        if (list.children.length === 3) break;
+      }
+    } catch (_) {
+      // The original label link is always available.
+    } finally {
+      clearTimeout(timer);
+      list.removeAttribute('aria-busy');
+    }
+  });
+})();
+              //]]></script>
             </b:includable>
             <b:includable id='article' var='post'>
               <article class='article' itemscope='itemscope' expr:itemtype='data:blog.pageType == "item" ? "https://schema.org/BlogPosting" : "https://schema.org/WebPage"'>
-                <link itemprop='url' expr:href='data:post.url'/>
-                <b:if cond='data:blog.pageType == "item"'><link itemprop='mainEntityOfPage' expr:href='data:post.url'/></b:if>
+                <link expr:href='data:blog.canonicalUrl' itemprop='url'/>
+                <b:if cond='data:blog.locale'><meta expr:content='data:blog.locale' itemprop='inLanguage'/></b:if>
+                <b:if cond='data:blog.pageType == "item"'>
+                  <link expr:href='data:blog.canonicalUrl' itemprop='mainEntityOfPage'/>
+                  <!-- Respect posts that already supply individual Microdata properties. -->
+                  <b:if cond='not (data:post.body contains "itemprop" and data:post.body contains "description")'>
+                    <b:if cond='data:blog.metaDescription or data:post.snippet'>
+                      <meta expr:content='data:blog.metaDescription ? data:blog.metaDescription : data:post.snippet' itemprop='description'/>
+                    </b:if>
+                  </b:if>
+                  <b:if cond='data:view.featuredImage and not (data:post.body contains "itemprop" and data:post.body contains "image")'>
+                    <link expr:href='data:view.featuredImage' itemprop='image'/>
+                  </b:if>
+                  <b:if cond='data:post.lastUpdatedISO8601 and not (data:post.body contains "dateModified")'>
+                    <meta expr:content='data:post.lastUpdatedISO8601' itemprop='dateModified'/>
+                  </b:if>
+                </b:if>
                 <b:include data='post' name='labels'/>
                 <h1 expr:itemprop='data:blog.pageType == "item" ? "headline" : "name"'><b:if cond='data:post.title'><data:post.title/><b:else/>Publicação sem título</b:if></h1>
                 <b:if cond='data:blog.pageType == "item"'><b:include data='post' name='metadata'/></b:if>
                 <div class='post-body' expr:itemprop='data:blog.pageType == "item" ? "articleBody" : "text"'><data:post.body/></div>
-                <nav aria-label='Voltar às publicações' class='pager'><a expr:href='data:blog.homepageUrl'>Voltar ao início</a></nav>
+                <b:if cond='data:blog.pageType == "item" and not (data:post.body contains "collection-nav" or data:post.body contains "series-nav")'>
+                  <b:if cond='data:post.labels'>
+                    <details class='related'>
+                      <summary>Leituras relacionadas</summary>
+                      <ul aria-live='polite'></ul>
+                      <a expr:href='data:post.labels.first.url'>Mais sobre <data:post.labels.first.name/></a>
+                    </details>
+                    <b:include name='relatedPosts'/>
+                  </b:if>
+                  <nav aria-label='Voltar às publicações' class='pager'>
+                    <b:if cond='data:olderPageUrl and data:olderPageUrl != data:post.url'>
+                      <a expr:href='data:olderPageUrl' rel='prev'>Artigo anterior</a>
+                    </b:if>
+                    <a expr:href='data:blog.homepageUrl'>Voltar ao início</a>
+                    <b:if cond='data:newerPageUrl and data:newerPageUrl != data:post.url'>
+                      <a expr:href='data:newerPageUrl' rel='next'>Próximo artigo</a>
+                    </b:if>
+                  </nav>
+                <b:else/>
+                  <nav aria-label='Voltar às publicações' class='pager'><a expr:href='data:blog.homepageUrl'>Voltar ao início</a></nav>
+                </b:if>
+                <b:if cond='data:blog.pageType == "item" or data:post.body contains "&lt;pre" or data:post.body contains "&lt;table"'>
+                  <b:include name='readingTools'/>
+                </b:if>
                 <b:if cond='data:blog.pageType == "item" and data:post.allowComments'>
                   <section class='comments' id='comments' aria-label='Comentários'>
                     <h2>Comentários (<data:post.numComments/>)</h2>

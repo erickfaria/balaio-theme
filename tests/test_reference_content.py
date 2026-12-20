@@ -50,18 +50,18 @@ class ReferenceContentTests(unittest.TestCase):
                 self.assertIsNone(root.find(".//" + B + "section[@id='sidebar']/" + B + "widget[@id='Label1']"))
                 self.assertIsNotNone(root.find(".//" + B + "section[@id='sidebar']"))
 
-    def test_card_thumbnail_keeps_native_src_and_guards_resized_candidates(self):
+    def test_card_uses_uncropped_candidates_and_only_eager_loads_first(self):
         for name, root, _ in self.themes():
             with self.subTest(theme=name):
                 card = root.find(".//" + B + "includable[@id='card']")
                 thumb = card.find(".//" + H + "img")
-                self.assertEqual(thumb.get(E + "src"), "data:post.thumbnailUrl")
-                self.assertEqual(thumb.get("loading"), "lazy")
-                resizing = [node.get("value") for node in card.iter(B + "with")]
-                self.assertEqual(resizing, [
-                    'resizeImage(data:post.thumbnailUrl, 320, "4:3")',
-                    'resizeImage(data:post.thumbnailUrl, 640, "4:3")',
-                ])
+                self.assertEqual(thumb.get(E + "src"), "data:cover")
+                self.assertEqual(thumb.get(E + "loading"), 'data:post.id == data:posts.first.id ? "eager" : "lazy"')
+                options = {n.get("var"): n.get("value") for n in card.iter(B + "with")}
+                self.assertEqual(options["showThumbnails"], "true")
+                self.assertIn("data:post.firstImageUrl", options["cover"])
+                for var, width in (("small", 320), ("large", 640)):
+                    self.assertEqual(options[var], f"resizeImage(data:cover, {width})")
                 variants = thumb.find(B + "if")
                 self.assertEqual(variants.get("cond"), "data:small and data:large and data:small != data:large")
                 self.assertIsNotNone(variants.find(B + "attr[@name='srcset']"))
@@ -91,7 +91,8 @@ class ReferenceContentTests(unittest.TestCase):
                 person = metadata.find(".//" + H + "span[@itemprop='author']")
                 self.assertEqual(person.get("itemtype"), "https://schema.org/Person")
                 self.assertIsNotNone(person.find(".//" + B + "else"))
-                self.assertEqual(len(root.findall(".//" + H + "script")), 1)
+                self.assertEqual([n.get("id") for n in root.iter(H + "script")],
+                             ["home-continuation", "reading-tools", "related-posts"])
 
     def test_guide_examples_have_working_fragment_links_without_extra_h1(self):
         for path in (ROOT / "examples/pages").glob("*.html"):

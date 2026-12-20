@@ -1,5 +1,21 @@
 # Changelog / Histórico
 
+## 0.3.0-rc.1 — 2026-12-20
+
+Test candidate. [Upgrade and rollback](docs/en/RELEASE.md) · [Validation and open checks](docs/en/VALIDATION.md)
+
+- Preserve native indexing and sharing data. Add large image preview permission for public posts, supplemental social cards and article Microdata.
+- Support optional uncropped listing thumbnails, inline figures, bilingual editorial examples, accessible code copying, reading estimates, edit dates, print and footnotes.
+- Offer native adjacent links and one on-demand label query, with manual series and no-script fallbacks. Keep existing widgets, Analytics and 24px open typography.
+- Add Chromium and axe-core checks, a rendered HTML audit and repeatable size comparison. Blogger import and field performance remain pending.
+
+Candidata para testes. [Atualização e reversão](docs/RELEASE.md) · [Validação e pendências](docs/VALIDATION.md)
+
+- Mantém indexação e compartilhamento nativos. Adiciona permissão para prévias grandes em artigos públicos, complementos de cartões sociais e Microdata.
+- Oferece miniaturas opcionais sem corte, figuras inline, exemplos bilíngues, cópia acessível de código, estimativa de leitura, datas de edição, impressão e notas.
+- Usa links nativos e uma consulta de marcador sob demanda. Preserva séries manuais, leitura sem scripts, gadgets, Analytics e fontes abertas em 24px.
+- Acrescenta testes com Chromium e axe-core, auditoria do HTML publicado e comparação reproduzível de tamanho. Importação e métricas de campo continuam pendentes.
+
 ## 0.2.0-rc.18 — Smaller fonts and native navigation / Fontes mais leves e navegação nativa — 2026-11-27
 
 - Remove feed-based page discovery and use only the Pages and Menu gadgets for header links. / Remover a descoberta de páginas pelo feed e usar os gadgets Páginas e Menu para os links do cabeçalho.

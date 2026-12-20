@@ -1,16 +1,20 @@
 # Balaio — Free minimal Blogger theme
 
-> **Current release candidate: v0.2.0-rc.18.** Native navigation, home continuation only when needed, lighter open Newsreader and leaner CSS. Blogger Analytics integration uses the ID in Settings. [Validation](docs/en/VALIDATION.md).
+> **[Release candidate v0.3.0-rc.1](https://github.com/erickfaria/balaio-theme/releases/tag/v0.3.0-rc.1)** · [Validation record](docs/en/VALIDATION.md) · [Upgrade and rollback](docs/en/RELEASE.md)
 
 **[English](README.md) · [Português brasileiro](README.pt-BR.md)**
 
+See Balaio in use on **[Balaio Científico](https://www.balaiocientifico.com/)**, a Brazilian science blog. Explore a [step-by-step Jamovi tutorial with code and a table](https://www.balaiocientifico.com/2026/12/anova-fatorial-no-jamovi-entender.html) or see how [a single data point changes a regression line](https://www.balaiocientifico.com/2026/12/correlacao-de-pearson-e-regressao.html). Both articles are in Portuguese. The live blog updates independently of GitHub releases.
+
 A **free Blogger XML template**: minimal, responsive, open source and easy to customize. Original editorial design with pastel green and sand, readable typography and a technical SEO foundation for personal blogs and science communication.
+
+[Discover and covers](docs/en/DISCOVER.md) · [SVG, code and editorial components](docs/en/EDITORIAL.md) · [Accessibility](docs/en/ACCESSIBILITY.md) · [SEO and Blogger limits](docs/en/SEO.md)
 
 **MIT licensed.** Use, modify and redistribute it, including for commercial projects. Keep the copyright and license notices with copies or substantial portions of the code. No visible site credit or paid permission is required by MIT. The software is provided without warranty. [Read the license](LICENSE) · [MIT explained by OSI](https://opensource.org/license/mit).
 
-> **Default template:** `v0.2.0-rc.18`. [Download Portuguese XML](https://raw.githubusercontent.com/erickfaria/balaio-theme/main/theme/balaio.xml) · [Download English XML](https://raw.githubusercontent.com/erickfaria/balaio-theme/main/theme/balaio.en.xml) · [Release ZIP and checksums](https://github.com/erickfaria/balaio-theme/releases/tag/v0.2.0-rc.18).
+> [Portuguese XML](https://raw.githubusercontent.com/erickfaria/balaio-theme/v0.3.0-rc.1/theme/balaio.xml) · [English XML](https://raw.githubusercontent.com/erickfaria/balaio-theme/v0.3.0-rc.1/theme/balaio.en.xml) · [PR #28](https://github.com/erickfaria/balaio-theme/pull/28)
 >
-> **Earlier fallback:** [v0.1.0](https://github.com/erickfaria/balaio-theme/releases/tag/v0.1.0), with confirmed import but without the current home continuation and layout.
+> [About Balaio Científico](https://www.balaiocientifico.com/p/sobre-o-balaio-cientifico.html) · [Previous candidate v0.2.0-rc.18](https://github.com/erickfaria/balaio-theme/releases/tag/v0.2.0-rc.18)
 
 **GitHub Actions is enabled.** Pull requests, pushes to main and version tags validate the theme and build downloadable XML, install ZIP, checksums and preview artifacts. Local checks remain available. [Maintenance policy](https://github.com/erickfaria/balaio-theme/blob/main/MAINTAINERS.md).
 
@@ -27,7 +31,7 @@ Set your Blogger blog language to match your chosen interface. Post content is y
 
 No build tools are needed to install the theme.
 
-1. Download the main-branch XML for your chosen language using the links above. No ZIP extraction or build is required.
+1. Save the XML for your language using the download links above. No ZIP extraction or build is required.
 2. Choose a **test blog** in Blogger. Back up the current theme from **Theme → menu → Back up**.
 3. Open **Theme → menu → Edit HTML**. Replace the editor contents with the entire selected XML file, then save.
 4. Configure your title, description and language in **Settings**.
@@ -41,6 +45,8 @@ No build tools are needed to install the theme.
 
 ## What is included
 
+- Reading estimates, visible edits, code copying and related links enhance ordinary HTML. Native links, indexes, exercises, SVG diagrams and code remain usable with scripts disabled.
+
 - Two opening cards for the latest home-page posts, followed by an editorial list. When Blogger returns a short page, a small built-in script follows native pagination toward 10 posts, without duplicate entries.
 - Responsive layouts for phones, tablets and desktop; optional thumbnails and full-width entries when no image is available.
 - Native Blogger search in an icon-only disclosure, label links, pagination, article and static-page layouts. Click/tap the magnifier or press Enter/Space, then Tab to the field; toggle it again to close.
@@ -48,7 +54,7 @@ No build tools are needed to install the theme.
 - Editable introduction, native Pages navigation and extra Menu links in the initial HTML.
 - Keyboard focus, skip link, contained code/table scrolling and print styles.
 - **Inter** for interface and **Newsreader** for titles and reading, served by Google Fonts with local fallbacks and `display=swap`. Post/page text defaults to 24px with a 1.75 line height. Both fonts use SIL OFL 1.1; their licenses remain separate from MIT.
-- Native search and pagination work without theme JavaScript. The short-home continuation uses original MIT code. The Python tools need no third-party packages.
+- Native search and pagination work without theme JavaScript. The short-home continuation uses original MIT code. The core checks and packaging use the Python standard library. The browser matrix uses Playwright and axe-core in CI.
 
 Native color/font controls are included in the candidate; live Designer verification remains pending. A logo image and a dedicated 404 layout are not implemented yet. The preview is a visual fixture using real theme CSS; it does not compile Blogger expressions.
 
