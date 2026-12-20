@@ -1375,7 +1375,17 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
               </div>
             </b:includable>
             <b:includable id='labels' var='post'>
-              <b:if cond='data:post.labels'><div class='labels'><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url' rel='tag'><b:if cond='data:blog.pageType == "item"'><span itemprop='articleSection'><data:label.name/></span><b:else/><data:label.name/></b:if></a></b:loop></div></b:if>
+              <b:if cond='data:post.labels'>
+                <div class='labels'>
+                  <b:loop values='data:post.labels' var='label'>
+                    <a expr:href='data:label.url' rel='tag'>
+                      <b:if cond='data:blog.pageType == "item"'>
+                        <span itemprop='articleSection'><data:label.name/></span>
+                      <b:else/><data:label.name/></b:if>
+                    </a>
+                  </b:loop>
+                </div>
+              </b:if>
             </b:includable>
             <b:includable id='card' var='post'>
               <article class='post-card'>
@@ -1416,7 +1426,7 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
   const article = script.closest('.article');
   if (!article) return;
   const body = article.querySelector('.post-body');
-  const meta = article.querySelector('.meta');
+  const meta = article.querySelector(':scope > .meta');
   const labels = script.dataset;
   const element = (tag, text) => {
     const node = document.createElement(tag);
@@ -1440,6 +1450,10 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
     }
   }
 
+  // Older imports often omit a keyboard stop for scrollable content.
+  for (const box of body.querySelectorAll('pre,table')) {
+    if (!box.hasAttribute('tabindex')) box.tabIndex = 0;
+  }
   for (const pre of body.querySelectorAll('pre')) {
     const code = pre.querySelector(':scope > code');
     if (!code || pre.matches('.balaio-output') || pre.querySelector('button')) continue;
@@ -1467,7 +1481,15 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
     }
     if (language || bar.children.length) pre.before(bar);
   }
-
+})();
+              //]]></script>
+            </b:includable>
+            <b:includable id='relatedPosts'>
+              <script id='related-posts' type='text/javascript'>//<![CDATA[
+(() => {
+  'use strict';
+  const article = document.currentScript.closest('.article');
+  if (!article) return;
   // One native label page, requested only when the reader opens the disclosure.
   const related = article.querySelector(':scope > .related');
   if (!related || !window.fetch || !window.AbortController) return;
@@ -1500,15 +1522,18 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
         const target = title && local(title.getAttribute('href'));
         if (!target || seen.has(target.pathname) || !title.textContent.trim()) continue;
         seen.add(target.pathname);
-        const item = element('li', '');
-        const link = element('a', title.textContent);
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.textContent = title.textContent;
         link.href = target.href;
         const image = card.querySelector('img.post-image');
         if (image) {
           try {
-            const src = new URL(image.getAttribute('src'), url);
-            if (src.protocol === 'https:' && image.getAttribute('src')) {
-              const thumb = element('img', '');
+            const small = (image.getAttribute('srcset') || '').match(/^([^\s,]+) 320w,/);
+            const path = small ? small[1] : image.getAttribute('src');
+            const src = new URL(path, url);
+            if (path && src.protocol === 'https:') {
+              const thumb = document.createElement('img');
               Object.assign(thumb, {alt:'', width:80, height:60, loading:'lazy', decoding:'async'});
               thumb.referrerPolicy = 'no-referrer';
               thumb.src = src.href;
@@ -1560,6 +1585,7 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
                       <ul aria-live='polite'></ul>
                       <a expr:href='data:post.labels.first.url'>More about <data:post.labels.first.name/></a>
                     </details>
+                    <b:include name='relatedPosts'/>
                   </b:if>
                   <nav aria-label='Back to posts' class='pager'>
                     <b:if cond='data:olderPageUrl and data:olderPageUrl != data:post.url'>
@@ -1573,7 +1599,7 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
                 <b:else/>
                   <nav aria-label='Back to posts' class='pager'><a expr:href='data:blog.homepageUrl'>Back to home</a></nav>
                 </b:if>
-                <b:if cond='data:blog.pageType == "item" or data:post.body contains "&lt;pre"'>
+                <b:if cond='data:blog.pageType == "item" or data:post.body contains "&lt;pre" or data:post.body contains "&lt;table"'>
                   <b:include name='readingTools'/>
                 </b:if>
                 <b:if cond='data:blog.pageType == "item" and data:post.allowComments'>

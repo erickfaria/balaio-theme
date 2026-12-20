@@ -68,7 +68,7 @@ class ContactTests(unittest.TestCase):
             widget = root.find(f".//{B}widget[@id='ContactForm1']")
             self.assertEqual(list(widget.iter(H + "script")), [])
             self.assertEqual([n.get("id") for n in root.iter(H + "script")],
-                             ["home-continuation", "reading-tools"])
+                             ["home-continuation", "reading-tools", "related-posts"])
             self.assertNotIn("canonicalUrl", widget.get("cond"))
             css = root.find(f".//{B}skin").text
             self.assertIn("body:has(.post-body .balaio-contact-page) #contactpage", css)
