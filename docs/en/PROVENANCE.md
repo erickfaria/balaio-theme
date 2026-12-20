@@ -52,3 +52,7 @@ Original form markup, styles and page samples are MIT. The widget uses Bloggerâ€
 ## Optional Google Analytics â€” rc.16
 
 The theme uses the native `google-analytics` include only with an ID configured in Blogger. Google code and service are supplied by the platform, not copied or distributed under MIT in this repository. Enabling it adds tracking and external requests. [Source, setup and limits](ANALYTICS.md).
+
+## Development checks
+
+[Playwright](https://github.com/microsoft/playwright-python) (Apache-2.0), [Chromium](https://www.chromium.org/chromium-projects/) and [axe-core](https://github.com/dequelabs/axe-core) (MPL-2.0) run only in development. The synthetic WebP in the preview is original MIT artwork. No browser test library or fixture binary is bundled with the install XML.

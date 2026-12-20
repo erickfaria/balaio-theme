@@ -4,12 +4,28 @@
 
 O tema atual usa navegação nativa, fontes abertas Inter e Newsreader e corpo de leitura em 24px. O Blogger chama a integração de Analytics quando existe um ID nas Configurações. [Analytics](ANALYTICS.md) · [Validação](VALIDATION.md).
 
+## Custo e metas da 0.3.0-rc.1
+
+Execute `python3 scripts/compare_weight.py 626ab4d` em um clone com esse commit. Valores em bytes brutos / gzip do XML em português e blocos isolados. O XML contém os blocos e o Blogger o compila. As linhas não devem ser somadas nem interpretadas como tráfego da página.
+
+| Component / Componente | rc.18 | 0.3.0-rc.1 |
+| --- | ---: | ---: |
+| XML | 41289 / 10254 | 56469 / 13690 |
+| CSS | 17515 / 4250 | 20545 / 4949 |
+| home-continuation | 7145 / 2398 | 7145 / 2398 |
+| reading-tools | 0 / 0 | 2960 / 1249 |
+| related-posts | 0 / 0 | 3080 / 1277 |
+
+O CSS acrescenta 699 bytes gzip. A home dispensa ambos os scripts novos. Artigos recebem os recursos de leitura. Artigos com marcadores e sem série manual reconhecida podem receber o script de relacionados. Páginas estáticas recebem os recursos de leitura apenas com blocos pré-formatados ou tabelas. A lista de relacionados consulta uma página nativa ao abrir e pode carregar até três miniaturas sob demanda. Nenhuma fonte ou rastreador adicional é necessário.
+
+Metas de [Core Web Vitals](https://web.dev/articles/vitals) no percentil 75 de celular e computador separadamente. LCP ≤ 2,5 s, INP ≤ 200 ms e CLS ≤ 0,1. Compare URLs, configurações, conteúdo e períodos equivalentes no Search Console ou CrUX quando houver amostra suficiente. Meça o peso das imagens no blog publicado. A comparação local em gzip não demonstra desempenho em campo.
+
 ## Como o tema limita o trabalho
 
 - Uma folha Google Fonts e duas pré-conexões, com `display=swap` e fontes locais de reserva. Inter mantém os pesos 400–750. Newsreader mantém os pesos 400–700 e usa tamanho óptico fixo em 24 para reduzir o WOFF2. [Licenças](PROVENANCE.md).
 - Dois destaques em HTML e paginação nativa. Uma home com posts abaixo da meta e link para publicações antigas pode incluir o script de continuação. Ele espera o HTML inicial e consulta até quatro páginas com prioridade baixa por padrão. [Configuração da home](HOME.md).
 - Parsing em template inerte; o tema lê somente o widget Blog1 da resposta e reconstrói as entradas com nós de texto, links e miniaturas. Scripts, eventos e estilos recebidos não são inseridos no documento ativo. A paginação nativa permanece disponível em caso de falha.
-- Miniaturas decorativas com dimensões, carregamento lento e decodificação assíncrona. Quando o Blogger oferece dois tamanhos distintos, o navegador escolhe entre 320w e 640w. A URL original continua disponível como alternativa. Artigos sem miniatura continuam legíveis.
+- Miniaturas decorativas têm espaço reservado e decodificação assíncrona. Só o primeiro card solicita carregamento imediato. Quando o Blogger oferece dois tamanhos distintos, o navegador escolhe entre 320w e 640w. A URL original continua disponível como alternativa. Artigos sem miniatura continuam legíveis.
 - Título por página, canonical e metadados do Blogger, com microdados do conteúdo visível. Sem scripts especiais para rastreadores ou metadados duplicados.
 - A seção lateral legada é reservada ao editor de Layout para manter o local dos gadgets durante a migração. Confira o editor e o HTML público após importar o XML.
 

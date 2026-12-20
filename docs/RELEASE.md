@@ -51,7 +51,7 @@ sha256sum -c SHA256SUMS.txt
 
 Código/design/exemplos próprios são MIT. Inter e Newsreader são SIL OFL 1.1; os avisos ficam em `licenses/`. Google Fonts é hospedagem opcional e Blogger é uma plataforma externa. [Inventário de recursos](PROVENANCE.md).
 
-Na tag correspondente, com Python 3.10+, Node.js 22+ (checks de sintaxe) e Git:
+No commit ou na tag correspondente, com Python 3.10+, Node.js 22+ (checks de sintaxe) e Git:
 
 ```sh
 make check
