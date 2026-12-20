@@ -1405,7 +1405,11 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
                             <img alt='' class='post-image' expr:src='data:cover' expr:loading='data:post.id == data:posts.first.id ? "eager" : "lazy"' decoding='async' width='640' height='480'>
                               <b:if cond='data:small and data:large and data:small != data:large'>
                                 <b:attr name='srcset' expr:value='data:small + " 320w, " + data:large + " 640w"'/>
-                                <b:attr name='sizes' value='(max-width: 600px) 240px, (max-width: 1144px) 45vw, 515px'/>
+                                <b:if cond='data:post.id == data:posts.first.id'>
+                                  <b:attr name='sizes' expr:value='data:blog.url == data:blog.homepageUrl ? "(max-width: 600px) 240px, (max-width: 1144px) 45vw, 515px" : "(max-width: 480px) 240px, 180px"'/>
+                                <b:else/>
+                                  <b:attr name='sizes' value='auto, (max-width: 600px) 240px, 180px'/>
+                                </b:if>
                               </b:if>
                             </img>
                           </a>
@@ -1435,12 +1439,15 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
   };
 
   if (meta && !body.querySelector('.reading-time')) {
-    const words = body.textContent.match(/\S+/g);
-    if (words) meta.append(element('span', Math.ceil(words.length / 200) + ' ' + labels.minutes));
+    const text = body.textContent;
+    const word = /\S+/g;
+    let count = 0;
+    while (word.test(text)) count++;
+    if (count) meta.append(element('span', Math.ceil(count / 200) + ' ' + labels.minutes));
   }
   // Suppress same-day edits, missing values and updates already shown by the author.
   const published = meta && meta.querySelector('time[datetime]');
-  const modified = article.querySelector('meta[itemprop="dateModified"]');
+  const modified = article.querySelector(':scope > meta[itemprop="dateModified"]');
   if (published && modified && !body.querySelector('time[itemprop="dateModified"],.balaio-update')) {
     const date = new Date(modified.content);
     if (date - Date.parse(published.dateTime) >= 86400000) {

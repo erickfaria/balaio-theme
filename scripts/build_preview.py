@@ -112,6 +112,9 @@ def build():
         image = '<a class="post-image-link" href="article.html" tabindex="-1" aria-hidden="true"><img class="post-image" src="observation.svg" srcset="observation.svg?size=320 320w, observation.svg?size=640 640w" sizes="(max-width: 600px) 240px, (max-width: 1144px) 45vw, 515px" alt="" width="640" height="480" loading="lazy" decoding="async"></a>' if picture else ''
         if index == 0:
             image = image.replace('loading="lazy"', 'loading="eager"')
+        else:
+            image = image.replace('sizes="(max-width: 600px) 240px, (max-width: 1144px) 45vw, 515px"',
+                                  'sizes="auto, (max-width: 600px) 240px, 180px"')
         cards.append(f'<article class="post-card"><div class="post-copy"><div class="labels">{escape(label)}</div><h2><a href="article.html">{escape(title)}</a></h2><p class="post-summary">{escape(summary)}</p><div class="meta"><span>Equipe Balaio</span><span>11 de outubro de 2026</span></div></div>{image}</article>'.replace('href="article.html"', f'href="post-{index + 1}.html"'))
     b = "{http://www.google.com/2005/gml/b}"
     introduction = TREE.find(f".//{b}widget[@id='HTML1']/{b}widget-settings/{b}widget-setting[@name='content']").text

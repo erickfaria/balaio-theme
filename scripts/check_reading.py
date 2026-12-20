@@ -119,6 +119,21 @@ def exercise(browser, enabled):
         page.locator('.post-card').nth(9).wait_for()
     assert page.locator('.post-card').count() == (10 if enabled else 2)
     assert page.locator('.pager a').is_visible()
+    if enabled and os.environ.get('AXE_CORE'):
+        # Test-only injection. The shipped XML and the generated preview never load axe.
+        axe = Path(os.environ['AXE_CORE']).read_text(encoding='utf-8')
+        page.set_viewport_size({'width': 320, 'height': 840})
+        for name in ['index', 'contact', 'stress'] + [case + '.en' for case in CASES]:
+            page.goto(f'{ORIGIN}/{name}.html')
+            if name == 'series.en':
+                for selector in ('.balaio-solution summary', '.post-toc summary'):
+                    page.locator(selector).press('Enter')
+            page.add_script_tag(content=axe)
+            violations = page.evaluate("""async () => (await axe.run({runOnly:{
+              type:'tag', values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']
+            }})).violations.map(v=>[v.id, v.nodes.map(n=>n.target)])""")
+            assert not violations, (name, violations)
+        print('axe-core: 13 previews checked.')
     assert not errors, errors
     context.close()
 
