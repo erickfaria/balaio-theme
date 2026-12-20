@@ -88,7 +88,7 @@ img {
 button,input {
   font:inherit;
 }
-a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible {
+:focus-visible {
   outline:3px solid var(--accent);
   outline-offset:4px;
 }
@@ -489,6 +489,9 @@ body#layout .navigation .navbar {
   object-fit:scale-down;
   border-radius:2px;
 }
+.post-summary,.meta,.section-title {
+  overflow-wrap:anywhere;
+}
 .post-summary {
   color:var(--muted);
   margin:12px 0;
@@ -525,7 +528,7 @@ body#layout .navigation .navbar {
   flex-wrap:wrap;
   gap:8px;
   font-size:12px;
-  margin:12px 0;
+  margin:8px 0;
   text-transform:uppercase;
   letter-spacing:.06em;
 }
@@ -538,8 +541,40 @@ body#layout .navigation .navbar {
 .site-footer a {
   color:inherit;
 }
+.related {
+  margin-top:32px;
+  font-size:16px;
+}
+.related summary {
+  cursor:pointer;
+  font-weight:600;
+  padding-block:10px;
+}
+.related ul {
+  padding:0;
+  list-style:none;
+  margin:0;
+}
+.related img {
+  flex:none;
+  height:60px;
+  object-fit:scale-down;
+}
+.related a,.pager a,.labels a {
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  min-height:36px;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+.related a,.pager a {
+  min-height:44px;
+  padding-block:6px;
+}
 .pager {
   display:flex;
+  flex-wrap:wrap;
   justify-content:space-between;
   gap:16px;
   margin-top:36px;
@@ -1432,6 +1467,66 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
     }
     if (language || bar.children.length) pre.before(bar);
   }
+
+  // One native label page, requested only when the reader opens the disclosure.
+  const related = article.querySelector(':scope > .related');
+  if (!related || !window.fetch || !window.AbortController) return;
+  function local(path) {
+    if (!path) return null;
+    try {
+      const url = new URL(path, location.href);
+      return url.origin === location.origin && /^https?:$/.test(url.protocol) ? url : null;
+    } catch (_) { return null; }
+  }
+  related.addEventListener('toggle', async () => {
+    if (!related.open || related.dataset.requested) return;
+    const url = local(related.querySelector('a').href);
+    if (!url || !url.pathname.startsWith('/search/label/')) return;
+    related.dataset.requested = 'true';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    const list = related.querySelector('ul');
+    list.setAttribute('aria-busy', 'true');
+    try {
+      url.searchParams.set('max-results', '6');
+      const response = await fetch(url, {signal:controller.signal, credentials:'omit', redirect:'error'});
+      if (!response.ok) return;
+      const source = document.createElement('template');
+      source.innerHTML = await response.text();
+      const seen = new Set([location.pathname]);
+      for (const link of article.querySelectorAll('.pager a,.post-body nav a')) seen.add(link.pathname);
+      for (const card of source.content.querySelectorAll('#Blog1 .post-card')) {
+        const title = card.querySelector('h2 a');
+        const target = title && local(title.getAttribute('href'));
+        if (!target || seen.has(target.pathname) || !title.textContent.trim()) continue;
+        seen.add(target.pathname);
+        const item = element('li', '');
+        const link = element('a', title.textContent);
+        link.href = target.href;
+        const image = card.querySelector('img.post-image');
+        if (image) {
+          try {
+            const src = new URL(image.getAttribute('src'), url);
+            if (src.protocol === 'https:' && image.getAttribute('src')) {
+              const thumb = element('img', '');
+              Object.assign(thumb, {alt:'', width:80, height:60, loading:'lazy', decoding:'async'});
+              thumb.referrerPolicy = 'no-referrer';
+              thumb.src = src.href;
+              link.prepend(thumb);
+            }
+          } catch (_) { /* Keep the text link. */ }
+        }
+        item.append(link);
+        list.append(item);
+        if (list.children.length === 3) break;
+      }
+    } catch (_) {
+      // The original label link is always available.
+    } finally {
+      clearTimeout(timer);
+      list.removeAttribute('aria-busy');
+    }
+  });
 })();
               //]]></script>
             </b:includable>
@@ -1458,7 +1553,26 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
                 <h1 expr:itemprop='data:blog.pageType == "item" ? "headline" : "name"'><b:if cond='data:post.title'><data:post.title/><b:else/>Untitled post</b:if></h1>
                 <b:if cond='data:blog.pageType == "item"'><b:include data='post' name='metadata'/></b:if>
                 <div class='post-body' expr:itemprop='data:blog.pageType == "item" ? "articleBody" : "text"'><data:post.body/></div>
-                <nav aria-label='Back to posts' class='pager'><a expr:href='data:blog.homepageUrl'>Back to home</a></nav>
+                <b:if cond='data:blog.pageType == "item" and not (data:post.body contains "collection-nav" or data:post.body contains "series-nav")'>
+                  <b:if cond='data:post.labels'>
+                    <details class='related'>
+                      <summary>Related reading</summary>
+                      <ul aria-live='polite'></ul>
+                      <a expr:href='data:post.labels.first.url'>More about <data:post.labels.first.name/></a>
+                    </details>
+                  </b:if>
+                  <nav aria-label='Back to posts' class='pager'>
+                    <b:if cond='data:olderPageUrl and data:olderPageUrl != data:post.url'>
+                      <a expr:href='data:olderPageUrl' rel='prev'>Previous article</a>
+                    </b:if>
+                    <a expr:href='data:blog.homepageUrl'>Back to home</a>
+                    <b:if cond='data:newerPageUrl and data:newerPageUrl != data:post.url'>
+                      <a expr:href='data:newerPageUrl' rel='next'>Next article</a>
+                    </b:if>
+                  </nav>
+                <b:else/>
+                  <nav aria-label='Back to posts' class='pager'><a expr:href='data:blog.homepageUrl'>Back to home</a></nav>
+                </b:if>
                 <b:if cond='data:blog.pageType == "item" or data:post.body contains "&lt;pre"'>
                   <b:include name='readingTools'/>
                 </b:if>

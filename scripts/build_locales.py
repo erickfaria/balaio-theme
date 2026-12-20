@@ -5,6 +5,10 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 TRANSLATIONS = {
+    "Leituras relacionadas": "Related reading",
+    "Mais sobre": "More about",
+    "Artigo anterior": "Previous article",
+    "Próximo artigo": "Next article",
     "min de leitura": "min read",
     "Atualizado em": "Updated on",
     "Copiar código": "Copy code",
