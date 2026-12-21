@@ -18,7 +18,7 @@ The owner confirmed rc.3, and it was observed working live on October 11, 2026 w
 
 1. Initially supplied posts remain HTML: two opening cards and any remaining list entries.
 2. The Blog1 widget includes the script only on a nonempty home below the post target, with an older-posts URL and a positive page budget. It waits for the initial HTML and uses idle time when available. Requests use low priority and ask for the remaining count.
-3. The theme rebuilds text, author/date, labels and thumbnails from entries received inside `Blog1`. Visible permalinks are not repeated. Fetched scripts, styles and event handlers are never inserted into the active page.
+3. The theme rebuilds text, author/date and labels from entries received inside `Blog1`. Visible permalinks are not repeated. Fetched scripts, styles and event handlers are never inserted into the active page.
 4. A complete page is displayed before advancing the older-posts link. The target never cuts a page midway and skips unseen entries; a larger response can exceed ten posts.
 5. Loading stops at the target, after four extra pages, on failure, on a cycle without new entries, or at the end of the archive. Each request has an eight-second timeout. Native pagination remains available at the first undisplayed section; it is hidden only when the archive end is confirmed.
 
@@ -35,6 +35,6 @@ Larger settings may increase traffic. When updating a customized theme, transfer
 
 ## Verify after importing
 
-Check two highlights, the list below, unique entries and the destination of **Older posts**. Open a list article, search and a static page. Test a slow network or JavaScript disabled. If only two posts remain, confirm the published version and check the native next-page link. If rc.2 is installed, import the complete current candidate XML; raising the post count cannot fix the syntax error. The browser console should not report `Unexpected token '<'` in the theme script.
+Check two highlights, the list below, unique entries and the destination of **Older posts**. Open a list article, search and a static page. Test a slow network or JavaScript disabled. If only two posts remain, confirm the published version and check the native next-page link. If rc.2 is installed, import the complete current XML; raising the post count cannot fix the syntax error. The browser console should not report `Unexpected token '<'` in the theme script.
 
 Native posts and pagination links remain available to crawlers. JavaScript continuation supplements the reader experience; execution by search engines is not guaranteed. [SEO and crawlers](SEO.md) · [Validation and limits](VALIDATION.md) · [Installation](INSTALLATION.md).

@@ -4,7 +4,7 @@
 
 ## Current base
 
-v0.3.0-rc.1 retains 24px reading and adds cover controls, topic discovery and technical writing components. [Current checks](VALIDATION.md).
+v0.3.0 retains 24px reading and adds cover controls, topic discovery and technical writing components. [Current checks](VALIDATION.md).
 
 ## Platform checklist
 
@@ -26,7 +26,7 @@ v0.3.0-rc.1 retains 24px reading and adds cover controls, topic discovery and te
 
 ## Future work
 
-1. Validate the candidate’s native color/font controls in Theme Designer. Optional logo remains future work.
+1. Validate the native color/font controls in Theme Designer. Optional logo remains future work.
 2. Higher-resolution images and topic navigation.
 3. Embedded comments and threaded replies.
 4. Verify real dates, label results and social cards on migrated blogs.

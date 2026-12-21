@@ -1,6 +1,14 @@
-# Validation — v0.3.0-rc.1
+# Validation — v0.3.0
 
 [English](VALIDATION.md) · [Português](../VALIDATION.md)
+
+## 0.3.0 — 2026-12-21
+
+**Local stable build.** 48 tests passed. Chromium checked 240 reading combinations across both languages, six widths and both script modes. The interactions cover keyboard disclosure, copy feedback and image-free lists. Automated axe-core checks passed on 13 previews. [Size comparison](PERFORMANCE.md).
+
+**Published Portuguese rc.1.** [Balaio Científico](https://www.balaiocientifico.com/) returned HTTP 200 on 11 requests covering home, three articles, About, search, archive and four mobile variants. The four mobile pairs matched on canonical URLs, titles, descriptions and social metadata. All three articles allowed large image previews. The articles and About lacked individual search descriptions. Add these in Blogger and recheck the public head.
+
+The public check predates the final changes. Both stable imports, device and screen reader review, rich result eligibility and field performance remain unverified.
 
 ## 0.3.0-rc.1 — 2026-12-20
 
@@ -16,7 +24,7 @@ At the time of the audit, [Balaio Científico](https://www.balaiocientifico.com/
 - A **handwritten illustrative HTML snippet** matching the intended BlogPosting fields yielded one valid Article in the Google Rich Results Test and zero errors or warnings in Schema.org Validator. It used sample values and no Blogger compiler. This validates the example shape only.
 - [Component comparison](PERFORMANCE.md) records isolated byte counts, including the added cost.
 
-### Before a stable release
+### Original rc.1 checklist
 
 Import both XMLs into separate test blogs. Check saved gadgets, robots and Analytics settings, mobile variants, dates, native snippets, no-image and small-image cards, labels, older/newer links and real contact delivery. Audit the published HTML for inherited and authored metadata. Re-run both structured data tools on actual URLs and preview real shares. Check a screen reader and zoom. Obtain mobile and desktop field data when available. No live candidate import, event collection, social cache refresh, Discover result, Lighthouse score or production speed improvement is asserted.
 

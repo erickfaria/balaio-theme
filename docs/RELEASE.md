@@ -1,10 +1,10 @@
-# Instalar e atualizar — v0.3.0-rc.1
+# Instalar e atualizar — v0.3.0
 
 [English](en/RELEASE.md) · [Português](RELEASE.md)
 
-**v0.3.0-rc.1** é para blogs de teste. Salve o XML atual e registre Layout, regras de robôs e Analytics. Compare [metadados nativos](SEO.md), [capas](DISCOVER.md) e um [artigo técnico](EDITORIAL.md) no computador e no celular. Os IDs dos gadgets e a inclusão condicional do Analytics foram preservados.
+**v0.3.0** é a versão estável. Salve o XML atual e registre Layout, regras de robôs e Analytics. Compare [metadados nativos](SEO.md), [capas](DISCOVER.md) e um [artigo técnico](EDITORIAL.md) no computador e no celular. Os IDs dos gadgets e a inclusão condicional do Analytics foram preservados.
 
-Baixe o XML da [v0.3.0-rc.1](https://github.com/erickfaria/balaio-theme/releases/tag/v0.3.0-rc.1) ou o pacote de instalação de uma execução bem-sucedida do Actions. Os artefatos expiram em 14 dias. Para recriar o pacote, use o mesmo commit e as instruções abaixo. [Validação](VALIDATION.md) · [Versão anterior](https://github.com/erickfaria/balaio-theme/releases/tag/v0.2.0-rc.18)
+Baixe o XML da [v0.3.0](https://github.com/erickfaria/balaio-theme/releases/tag/v0.3.0) ou o pacote de instalação de uma execução bem-sucedida do Actions. O prazo de 14 dias vale só para os pacotes de instalação do Actions. Os arquivos da release continuam disponíveis. Para recriar o pacote, use o mesmo commit e as instruções abaixo. [Validação](VALIDATION.md) · [Versão anterior](https://github.com/erickfaria/balaio-theme/releases/tag/v0.3.0-rc.1)
 
 ## Outros recursos
 
@@ -12,21 +12,21 @@ Baixe o XML da [v0.3.0-rc.1](https://github.com/erickfaria/balaio-theme/releases
 - Busca nativa, aparência configurável, contato opcional e Analytics quando configurado no Blogger. [Personalização](CUSTOMIZATION.md) · [Contato](CONTACT.md) · [Analytics](ANALYTICS.md)
 - Inter e Newsreader sob SIL OFL 1.1, além de tema e exemplos sob MIT. [Autoria e licenças](PROVENANCE.md)
 
-## Arquivos de build da candidata
+## Arquivos da versão
 
 | Arquivo | Uso |
 | --- | --- |
-| `balaio-0.3.0-rc.1.zip` | Pacote de instalação: templates, guias bilíngues, exemplos HTML/Markdown de páginas e materiais, versão, changelog e avisos MIT/OFL |
+| `balaio-0.3.0.zip` | Pacote de instalação: templates, guias bilíngues, exemplos HTML/Markdown de páginas e materiais, versão, changelog e avisos MIT/OFL |
 | `balaio.xml` | Interface em português |
 | `balaio.en.xml` | Interface em inglês |
 | `SHA256SUMS.txt` | Checksums SHA-256 dos três arquivos acima |
 
-O ZIP extrai para `balaio-0.3.0-rc.1/`. Escolha um XML em `theme/`; não envie o ZIP como tema Blogger. O pacote não inclui scripts de desenvolvimento, testes de desenvolvimento, backups nem prévias geradas. Os arquivos de código automáticos do GitHub incluem os arquivos de desenvolvimento rastreados.
+O ZIP extrai para `balaio-0.3.0/`. Escolha um XML em `theme/`; não envie o ZIP como tema Blogger. O pacote não inclui scripts de desenvolvimento, testes de desenvolvimento, backups nem prévias geradas. Os arquivos de código automáticos do GitHub incluem os arquivos de desenvolvimento rastreados.
 
 ## Atualizar a partir de uma versão anterior
 
 1. Faça backup do XML atual do Blogger e registre gadgets, links e valores do Designer personalizados. Use primeiro um blog de teste separado.
-2. Em **Tema → menu → Editar HTML**, cole o XML completo da candidata no idioma escolhido e salve. O comentário do CSS identifica `v0.3.0-rc.1`.
+2. Em **Tema → menu → Editar HTML**, cole o XML completo no idioma escolhido e salve. O comentário do CSS identifica `v0.3.0`.
 3. Confira **Layout → Páginas** e use **Menu** para links extras. Se usava descoberta automática, adicione esses links aos gadgets nativos. Se personalizou os limites da continuação, transfira os valores para as [variáveis do XML](HOME.md).
 4. Confira Apresentação, Assuntos e os gadgets legados no editor de Layout. Mova os links que ainda usa para Páginas ou Menu. Se quiser a home mais compacta, encurte uma apresentação já salva.
 5. Em **Tema → Personalizar → Avançado**, confira cores e **Fonte de posts e páginas**. Valores salvos podem preservar um tamanho anterior; escolha 24px se necessário. Largura de leitura e padrões pastel estão em [CUSTOMIZATION.md](CUSTOMIZATION.md).
