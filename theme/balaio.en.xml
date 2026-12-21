@@ -567,11 +567,6 @@ details[open]:not(.search-disclosure) > summary::before {
   list-style:none;
   margin:0;
 }
-.related img {
-  flex:none;
-  height:60px;
-  object-fit:scale-down;
-}
 .related a,.pager a,.labels a {
   display:inline-flex;
   align-items:center;
@@ -1187,7 +1182,11 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
                   <b:with var='homePageLimit' value='4'>
                     <div class='posts' id='postlist' expr:data-home-posts='data:homePostTarget' expr:data-page-limit='data:homePageLimit' data-list-title='More to read'>
                       <b:loop index='index' values='data:posts' var='post'>
-                        <b:if cond='data:blog.url != data:blog.homepageUrl or data:index &gt;= 2'><b:include data='post' name='card'/></b:if>
+                        <b:if cond='data:blog.url != data:blog.homepageUrl'>
+                          <b:include data='post' name='card'/>
+                        <b:elseif cond='data:index &gt;= 2'/>
+                          <article class='post-card'><b:include data='post' name='cardCopy'/></article>
+                        </b:if>
                       </b:loop>
                     </div>
                     <b:include name='pagination'/>
@@ -1236,23 +1235,7 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
     if (text != null) element.textContent = text;
     return element;
   }
-  function imageURL(value, base) {
-    if (!value) return null;
-    try {
-      const url = new URL(value, base);
-      return url.protocol === 'https:' ? url : null;
-    } catch (_) { return null; }
-  }
-  function copyImageCandidates(image, sourceImage, base) {
-    const candidates = (sourceImage.getAttribute('srcset') || '').match(/^([^\s,]+) 320w,\s*([^\s,]+) 640w$/);
-    if (!candidates) return;
-    const small = imageURL(candidates[1], base);
-    const large = imageURL(candidates[2], base);
-    if (!small || !large || small.href.includes(',') || large.href.includes(',') || small.href === large.href) return;
-    image.sizes = sourceImage.getAttribute('sizes') || 'auto, 240px';
-    image.srcset = small.href + ' 320w, ' + large.href + ' 640w';
-  }
-  // Rebuild only text, links and the thumbnail; never insert fetched scripts or HTML.
+  // Continuation entries are text only. Never insert fetched markup.
   function copyCard(source, url, base) {
     const card = node('article', 'post-card');
     const copy = node('div', 'post-copy');
@@ -1282,24 +1265,6 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
     }
     if (meta.childElementCount) copy.append(meta);
     card.append(copy);
-    const sourceImage = source.querySelector('img.post-image');
-    const thumbnail = sourceImage && imageURL(sourceImage.getAttribute('src'), base);
-    if (thumbnail) {
-      const imageLink = node('a', 'post-image-link');
-      imageLink.href = url.href;
-      imageLink.tabIndex = -1;
-      imageLink.setAttribute('aria-hidden', 'true');
-      const image = node('img', 'post-image');
-      image.alt = '';
-      image.width = 640;
-      image.height = 480;
-      image.loading = 'lazy';
-      image.decoding = 'async';
-      copyImageCandidates(image, sourceImage, base);
-      image.src = thumbnail.href;
-      imageLink.append(image);
-      card.append(imageLink);
-    }
     return card;
   }
 
@@ -1397,14 +1362,17 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
                 </div>
               </b:if>
             </b:includable>
+            <b:includable id='cardCopy' var='post'>
+              <div class='post-copy'>
+                <b:include data='post' name='labels'/>
+                <h2><a expr:href='data:post.url'><b:if cond='data:post.title'><data:post.title/><b:else/>Untitled post</b:if></a></h2>
+                <p class='post-summary'><data:post.snippet/></p>
+                <b:include data='post' name='metadata'/>
+              </div>
+            </b:includable>
             <b:includable id='card' var='post'>
               <article class='post-card'>
-                <div class='post-copy'>
-                  <b:include data='post' name='labels'/>
-                  <h2><a expr:href='data:post.url'><b:if cond='data:post.title'><data:post.title/><b:else/>Untitled post</b:if></a></h2>
-                  <p class='post-summary'><data:post.snippet/></p>
-                  <b:include data='post' name='metadata'/>
-                </div>
+                <b:include data='post' name='cardCopy'/>
                 <!-- Disable at render time so hidden thumbnails cost no requests. -->
                 <b:with var='showThumbnails' value='true'>
                   <b:if cond='data:showThumbnails and (data:post.firstImageUrl or data:post.thumbnailUrl)'>
@@ -1543,21 +1511,6 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
         const link = document.createElement('a');
         link.textContent = title.textContent;
         link.href = target.href;
-        const image = card.querySelector('img.post-image');
-        if (image) {
-          try {
-            const small = (image.getAttribute('srcset') || '').match(/^([^\s,]+) 320w,/);
-            const path = small ? small[1] : image.getAttribute('src');
-            const src = new URL(path, url);
-            if (path && src.protocol === 'https:') {
-              const thumb = document.createElement('img');
-              Object.assign(thumb, {alt:'', width:80, height:60, loading:'lazy', decoding:'async'});
-              thumb.referrerPolicy = 'no-referrer';
-              thumb.src = src.href;
-              link.prepend(thumb);
-            }
-          } catch (_) { /* Keep the text link. */ }
-        }
         item.append(link);
         list.append(item);
         if (list.children.length === 3) break;

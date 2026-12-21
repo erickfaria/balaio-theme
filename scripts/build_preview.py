@@ -124,7 +124,9 @@ def build():
 
     def listing(entries, next_page=None, home=False, target=home_target, page_limit=home_page_limit):
         opening = '<h2 class="section-title">Últimas publicações</h2><div class="opening-cards">' + ''.join(entries[:2]) + '</div>' if home else ''
-        remaining = entries[2:] if home else entries
+        remaining = entries
+        if home:
+            remaining = [re.sub(r'<a class="post-image-link".*?</a>', '', card) for card in entries[2:]]
         title = '<h2 class="section-title more-title">Mais leituras</h2>' if home and remaining else ''
         attrs = f' id="postlist" data-home-posts="{target}" data-page-limit="{page_limit}" data-list-title="Mais leituras"'
         pager = '<nav class="pager" aria-label="Paginação"><span></span><span><a href="' + next_page + '" rel="next">Publicações anteriores</a></span></nav>' if next_page else ''
