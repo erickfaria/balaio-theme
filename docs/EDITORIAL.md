@@ -4,6 +4,8 @@
 
 Cole os trechos desejados no editor HTML do post. Substitua dados, links relativos e créditos. Ao repetir trechos, use IDs únicos. Alternar modos do editor pode mudar o HTML. Confira o código salvo e a página publicada.
 
+Use `<details><summary>Neste post</summary>…</details>` para um índice expansível. O tema desenha um chevron que acompanha a abertura. Deixe o texto do resumo sem setas. A busca mantém a lupa. Com JavaScript ativo, **Copiar** copia o código e informa o resultado.
+
 ## Diagramas e figuras
 
 Uma figura pode abrir o artigo. Defina viewBox e dimensões proporcionais. O tema limita SVGs independentes e filhos de figure à coluna. Em um contêiner, adicione `class="balaio-diagram"` ao SVG externo. Cores internas, tamanho dos rótulos e estilos de ícones ficam com o autor. Cole apenas SVG estático revisado, sem scripts nem eventos.

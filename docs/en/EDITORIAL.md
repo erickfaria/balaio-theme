@@ -4,6 +4,8 @@
 
 Paste only the desired fragments into the post's HTML editor. Replace sample data, relative links and credits. Use unique IDs when repeating fragments. The editor may alter markup when switching modes. Check the saved source and the public page.
 
+Use native `<details><summary>In this post</summary>…</details>` for a collapsible index. The theme draws a chevron that follows the open state. Leave arrows out of the summary text. Search keeps its magnifier. With JavaScript enabled, **Copy** copies the code and reports the result.
+
 ## Diagrams and figures
 
 A figure can come first. Give diagrams a viewBox and proportional dimensions. The theme limits standalone SVGs and figure children to the column. For a wrapper, add `class="balaio-diagram"` to the outer SVG. Internal colors, label sizes and icon styles belong to the author. Only paste trusted, reviewed static SVG without scripts or event handlers.

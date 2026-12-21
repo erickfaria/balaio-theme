@@ -58,6 +58,19 @@ class CandidateTests(unittest.TestCase):
                 self.assertTrue(any('not (' in c and f'body contains "{flag}"' in c for c in conditions))
             self.assertEqual(len(list(block.iter(H+'img'))), 0)
 
+    def test_home_list_and_related_posts_do_not_request_thumbnails(self):
+        for root in self.themes():
+            loop = root.find('.//' + H + "div[@id='postlist']/" + B + "loop/" + B + "if")
+            self.assertEqual(loop.get('cond'), 'data:blog.url != data:blog.homepageUrl')
+            self.assertEqual(loop.find(B + 'include').get('name'), 'card')
+            self.assertEqual(loop.find(B + 'elseif').get('cond'), 'data:index >= 2')
+            self.assertEqual(loop.find(H + 'article/' + B + 'include').get('name'), 'cardCopy')
+            copy = root.find('.//' + B + "includable[@id='cardCopy']")
+            self.assertIsNone(copy.find('.//' + H + 'img'))
+            for name in ('home-continuation', 'related-posts'):
+                script = root.find('.//' + H + f"script[@id='{name}']")
+                self.assertNotIn('post-image', script.text)
+
     def test_native_analytics_and_scoped_scripts(self):
         for root in self.themes():
             ga = root.findall('.//' + B + "if[@cond='data:blog.analyticsAccountNumber']/" +

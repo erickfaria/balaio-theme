@@ -1,6 +1,6 @@
 # Balaio — Free minimal Blogger theme
 
-> **[Release candidate v0.3.0-rc.1](https://github.com/erickfaria/balaio-theme/releases/tag/v0.3.0-rc.1)** · [Validation record](docs/en/VALIDATION.md) · [Upgrade and rollback](docs/en/RELEASE.md)
+> **[Stable release v0.3.0](https://github.com/erickfaria/balaio-theme/releases/tag/v0.3.0)** · [Validation record](docs/en/VALIDATION.md) · [Upgrade and rollback](docs/en/RELEASE.md)
 
 **[English](README.md) · [Português brasileiro](README.pt-BR.md)**
 
@@ -12,9 +12,9 @@ A **free Blogger XML template**: minimal, responsive, open source and easy to cu
 
 **MIT licensed.** Use, modify and redistribute it, including for commercial projects. Keep the copyright and license notices with copies or substantial portions of the code. No visible site credit or paid permission is required by MIT. The software is provided without warranty. [Read the license](LICENSE) · [MIT explained by OSI](https://opensource.org/license/mit).
 
-> [Portuguese XML](https://raw.githubusercontent.com/erickfaria/balaio-theme/v0.3.0-rc.1/theme/balaio.xml) · [English XML](https://raw.githubusercontent.com/erickfaria/balaio-theme/v0.3.0-rc.1/theme/balaio.en.xml) · [PR #28](https://github.com/erickfaria/balaio-theme/pull/28)
+> [Portuguese XML](https://raw.githubusercontent.com/erickfaria/balaio-theme/v0.3.0/theme/balaio.xml) · [English XML](https://raw.githubusercontent.com/erickfaria/balaio-theme/v0.3.0/theme/balaio.en.xml) · [Changelog](CHANGELOG.md)
 >
-> [About Balaio Científico](https://www.balaiocientifico.com/p/sobre-o-balaio-cientifico.html) · [Previous candidate v0.2.0-rc.18](https://github.com/erickfaria/balaio-theme/releases/tag/v0.2.0-rc.18)
+> [About Balaio Científico](https://www.balaiocientifico.com/p/sobre-o-balaio-cientifico.html) · [Previous candidate v0.3.0-rc.1](https://github.com/erickfaria/balaio-theme/releases/tag/v0.3.0-rc.1)
 
 **GitHub Actions is enabled.** Pull requests, pushes to main and version tags validate the theme and build downloadable XML, install ZIP, checksums and preview artifacts. Local checks remain available. [Maintenance policy](https://github.com/erickfaria/balaio-theme/blob/main/MAINTAINERS.md).
 
@@ -56,7 +56,7 @@ No build tools are needed to install the theme.
 - **Inter** for interface and **Newsreader** for titles and reading, served by Google Fonts with local fallbacks and `display=swap`. Post/page text defaults to 24px with a 1.75 line height. Both fonts use SIL OFL 1.1; their licenses remain separate from MIT.
 - Native search and pagination work without theme JavaScript. The short-home continuation uses original MIT code. The core checks and packaging use the Python standard library. The browser matrix uses Playwright and axe-core in CI.
 
-Native color/font controls are included in the candidate; live Designer verification remains pending. A logo image and a dedicated 404 layout are not implemented yet. The preview is a visual fixture using real theme CSS; it does not compile Blogger expressions.
+The theme includes native color and font controls. Live Designer verification remains pending. A logo image and a dedicated 404 layout are not implemented yet. The preview is a visual fixture using real theme CSS; it does not compile Blogger expressions.
 
 ## Develop locally
 

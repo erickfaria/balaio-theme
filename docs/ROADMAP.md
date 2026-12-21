@@ -4,7 +4,7 @@
 
 ## Base entregue
 
-A v0.3.0-rc.1 mantém a leitura em 24px e inclui controles de capas, descoberta por marcadores e componentes de escrita técnica. [Testes atuais](VALIDATION.md).
+A v0.3.0 mantém a leitura em 24px e inclui controles de capas, descoberta por marcadores e componentes de escrita técnica. [Testes atuais](VALIDATION.md).
 
 ## Próxima etapa: validar no Blogger
 

@@ -60,3 +60,34 @@ jobs:
           path: preview/
           retention-days: 7
           if-no-files-found: error
+
+  # Only attach the validated package to an existing owner-created draft.
+  # Publishing the release remains a separate, manual step.
+  attach:
+    needs: validate
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: balaio-install-${{ github.sha }}
+          path: package
+      - name: Attach verified assets to the matching release draft
+        working-directory: package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[a-z0-9.]+)?$ ]]
+          zip="balaio-${tag#v}.zip"
+          sha256sum -c SHA256SUMS.txt
+          test "$(unzip -p "$zip" "balaio-${tag#v}/VERSION")" = "${tag#v}"
+          if [[ "$(gh release view "$tag" --json isDraft --jq .isDraft)" == true ]]; then
+            gh release upload "$tag" "$zip" balaio.xml balaio.en.xml SHA256SUMS.txt
+          else
+            echo "Leaving the published release unchanged."
+          fi

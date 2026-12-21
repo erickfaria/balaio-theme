@@ -1,6 +1,14 @@
-# Validação — v0.3.0-rc.1
+# Validação — v0.3.0
 
 [English](en/VALIDATION.md) · [Português](VALIDATION.md)
+
+## 0.3.0 — 21/12/2026
+
+**Versão estável local.** 48 testes passaram. O Chromium verificou 240 combinações de leitura nos dois idiomas, em seis larguras, com e sem JavaScript. Os testes de interação cobrem expansão por teclado, confirmação de cópia e listas sem imagens. As verificações automáticas do axe-core passaram em 13 prévias. [Comparação de tamanhos](PERFORMANCE.md).
+
+**rc.1 publicada em português.** O [Balaio Científico](https://www.balaiocientifico.com/) retornou HTTP 200 em 11 consultas à página inicial, três artigos, Sobre, busca, arquivo e quatro variantes móveis. Os quatro pares tinham URLs canônicas, títulos, descrições e metadados sociais equivalentes. Os três artigos permitiam prévias grandes. Faltavam descrições de pesquisa individuais nos artigos e em Sobre. Preencha esses campos no Blogger e confira o HTML público.
+
+A inspeção pública antecede os ajustes finais. Ainda faltam a importação dos dois XMLs estáveis, a revisão em aparelhos reais e com leitores de tela, a validação de resultados avançados e a medição de desempenho em campo.
 
 ## 0.3.0-rc.1 — 20/12/2026
 
@@ -16,7 +24,7 @@ Na data da auditoria, o [Balaio Científico](https://www.balaiocientifico.com/) 
 - Uma **amostra HTML escrita manualmente** com os campos previstos de BlogPosting passou no teste de resultados avançados do Google com um artigo válido. O Schema.org apontou zero erros e zero avisos. Esses resultados valem só para o exemplo, que usou valores fictícios sem o compilador do Blogger.
 - [Comparação de componentes](PERFORMANCE.md) registra os custos em bytes.
 
-### Antes da versão estável
+### Lista original de verificações da rc.1
 
 Importe os dois XMLs em blogs de teste separados. Confira gadgets salvos, configuração de robôs e Analytics, variantes móveis, datas, resumos, cards sem imagem e com imagens pequenas, marcadores, links vizinhos e entrega do contato. Audite metadados nativos e do conteúdo publicado. Repita as duas validações de dados estruturados nas URLs reais e confira os compartilhamentos. Teste leitor de tela e zoom. Colete métricas reais por dispositivo quando houver dados. Importação da candidata, coleta de eventos, cache social, Discover, Lighthouse e desempenho em produção seguem sem confirmação.
 

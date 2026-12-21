@@ -1,6 +1,6 @@
 # Balaio — Tema Blogger gratuito e minimalista
 
-> **[Versão candidata v0.3.0-rc.1](https://github.com/erickfaria/balaio-theme/releases/tag/v0.3.0-rc.1)** · [Validação](docs/VALIDATION.md) · [Atualização e reversão](docs/RELEASE.md)
+> **[Versão estável v0.3.0](https://github.com/erickfaria/balaio-theme/releases/tag/v0.3.0)** · [Validação](docs/VALIDATION.md) · [Atualização e reversão](docs/RELEASE.md)
 
 **[English](README.md) · [Português brasileiro](README.pt-BR.md)**
 
@@ -12,9 +12,9 @@ Um **template XML gratuito para Blogger**: minimalista, responsivo, open source 
 
 **Licença MIT.** Você pode usar, modificar e redistribuir o código, inclusive em projetos comerciais. Preserve os avisos de autoria e licença nas cópias ou partes substanciais do código. A MIT não exige crédito visível no site nem autorização paga. O software é fornecido sem garantia. [Leia a licença](LICENSE) · [MIT na Open Source Initiative](https://opensource.org/license/mit).
 
-> [XML em português](https://raw.githubusercontent.com/erickfaria/balaio-theme/v0.3.0-rc.1/theme/balaio.xml) · [XML em inglês](https://raw.githubusercontent.com/erickfaria/balaio-theme/v0.3.0-rc.1/theme/balaio.en.xml) · [PR #28](https://github.com/erickfaria/balaio-theme/pull/28)
+> [XML em português](https://raw.githubusercontent.com/erickfaria/balaio-theme/v0.3.0/theme/balaio.xml) · [XML em inglês](https://raw.githubusercontent.com/erickfaria/balaio-theme/v0.3.0/theme/balaio.en.xml) · [Histórico](CHANGELOG.md)
 >
-> [Sobre o Balaio Científico](https://www.balaiocientifico.com/p/sobre-o-balaio-cientifico.html) · [Candidata anterior v0.2.0-rc.18](https://github.com/erickfaria/balaio-theme/releases/tag/v0.2.0-rc.18)
+> [Sobre o Balaio Científico](https://www.balaiocientifico.com/p/sobre-o-balaio-cientifico.html) · [Candidata anterior v0.3.0-rc.1](https://github.com/erickfaria/balaio-theme/releases/tag/v0.3.0-rc.1)
 
 **O GitHub Actions está ativo.** PRs, pushes na main e tags de versão validam o tema e geram XML, ZIP de instalação, checksums e preview para download. Os checks locais continuam disponíveis. [Política de manutenção](https://github.com/erickfaria/balaio-theme/blob/main/MAINTAINERS.md).
 
@@ -56,7 +56,7 @@ Não precisa compilar nem instalar ferramentas para usar o tema.
 - **Inter** para interface e **Newsreader** para títulos e leitura, via Google Fonts com fallback local e `display=swap`. Posts/páginas usam 24px e entrelinha de 1,75 por padrão. Ambas usam SIL OFL 1.1; suas licenças são separadas da MIT.
 - Busca e paginação nativas funcionam sem JavaScript do tema. A continuação da home curta usa código próprio MIT. Os testes básicos e o empacotador usam a biblioteca padrão do Python. A matriz de navegador usa Playwright e axe-core no CI.
 
-A candidata inclui controles nativos de cores/fontes; a conferência no Designer publicado permanece pendente. Logo em imagem e layout específico de 404 ainda não estão implementados. A prévia usa o CSS real com conteúdo de exemplo; não compila expressões do Blogger.
+O tema inclui controles nativos de cores e fontes. A conferência no Designer publicado permanece pendente. Logo em imagem e layout específico de 404 ainda não estão implementados. A prévia usa o CSS real com conteúdo de exemplo; não compila expressões do Blogger.
 
 ## Desenvolvimento local
 
@@ -98,7 +98,7 @@ O tema preserva os metadados do Blogger e adiciona microdados de artigos ligados
 
 **Este tema Blogger é gratuito mesmo?** Sim. A MIT permite uso pessoal e comercial, modificação e redistribuição com os avisos de licença preservados. Não exige compra nem crédito visível.
 
-**Posso mudar cores e layout?** Sim. Comece pelos gadgets de Layout e pelos controles nativos de cores/fontes da candidata. A largura de leitura continua como opção avançada de CSS. [Guia de personalização](docs/CUSTOMIZATION.md).
+**Posso mudar cores e layout?** Sim. Comece pelos gadgets de Layout e pelos controles nativos de cores e fontes. A largura de leitura continua como opção avançada de CSS. [Guia de personalização](docs/CUSTOMIZATION.md).
 
 **O tema é preparado para SEO?** Oferece metadados nativos do Blogger, títulos semânticos, links rastreáveis e microdados de artigos. O [guia de busca](docs/SEO.md) cobre Google, Bing, DuckDuckGo, SearXNG e descoberta por IA. Indexação e compatibilidade publicadas ainda precisam de verificação.
 

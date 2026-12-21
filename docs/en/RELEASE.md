@@ -1,10 +1,10 @@
-# Install and upgrade — v0.3.0-rc.1
+# Install and upgrade — v0.3.0
 
 [English](RELEASE.md) · [Português](../RELEASE.md)
 
-**v0.3.0-rc.1** is for test blogs. Back up the XML and record Layout, robots and Analytics settings. Compare [native metadata](SEO.md), [covers](DISCOVER.md) and a [technical article](EDITORIAL.md) on desktop and mobile. Widget IDs and the conditional Analytics include are preserved.
+**v0.3.0** is the stable release. Back up the XML and record Layout, robots and Analytics settings. Compare [native metadata](SEO.md), [covers](DISCOVER.md) and a [technical article](EDITORIAL.md) on desktop and mobile. Widget IDs and the conditional Analytics include are preserved.
 
-Download the XML from [v0.3.0-rc.1](https://github.com/erickfaria/balaio-theme/releases/tag/v0.3.0-rc.1) or use the install artifact of a successful Actions run. Artifacts expire after 14 days. Rebuild from the same commit using the instructions below. [Validation](VALIDATION.md) · [Previous release](https://github.com/erickfaria/balaio-theme/releases/tag/v0.2.0-rc.18)
+Download the XML from [v0.3.0](https://github.com/erickfaria/balaio-theme/releases/tag/v0.3.0) or use the install artifact of a successful Actions run. The 14-day retention period applies only to Actions install artifacts. Release downloads remain available. Rebuild from the same commit using the instructions below. [Validation](VALIDATION.md) · [Previous release](https://github.com/erickfaria/balaio-theme/releases/tag/v0.3.0-rc.1)
 
 ## Other features
 
@@ -12,21 +12,21 @@ Download the XML from [v0.3.0-rc.1](https://github.com/erickfaria/balaio-theme/r
 - Native search, configurable appearance, optional contact and Analytics when configured in Blogger. [Customization](CUSTOMIZATION.md) · [Contact](CONTACT.md) · [Analytics](ANALYTICS.md)
 - Inter and Newsreader under SIL OFL 1.1, plus MIT-licensed theme and examples. [Provenance](PROVENANCE.md)
 
-## Candidate build assets
+## Release downloads
 
 | File | Use |
 | --- | --- |
-| `balaio-0.3.0-rc.1.zip` | Install package: templates, bilingual guides, HTML/Markdown page and material examples, version, changelog and MIT/OFL notices |
+| `balaio-0.3.0.zip` | Install package: templates, bilingual guides, HTML/Markdown page and material examples, version, changelog and MIT/OFL notices |
 | `balaio.xml` | Portuguese interface |
 | `balaio.en.xml` | English interface |
 | `SHA256SUMS.txt` | SHA-256 checksums for the three assets above |
 
-The ZIP extracts into `balaio-0.3.0-rc.1/`. Select an XML inside `theme/`; do not upload the ZIP as a Blogger theme. The install package excludes development scripts, development tests, backups and generated previews. GitHub's automatic source archives include tracked development files.
+The ZIP extracts into `balaio-0.3.0/`. Select an XML inside `theme/`; do not upload the ZIP as a Blogger theme. The install package excludes development scripts, development tests, backups and generated previews. GitHub's automatic source archives include tracked development files.
 
 ## Upgrade from an earlier version
 
 1. Back up your current Blogger XML and record custom gadgets, links and Designer values. Use a separate test blog first.
-2. In **Theme → menu → Edit HTML**, paste the complete candidate XML in the chosen language and save. The CSS source comment identifies `v0.3.0-rc.1`.
+2. In **Theme → menu → Edit HTML**, paste the complete XML in the chosen language and save. The CSS source comment identifies `v0.3.0`.
 3. Review **Layout → Pages** and use **Menu** for extra links. If you used automatic discovery, add those links to the native gadgets. If you customized continuation limits, transfer them to the [new XML variables](HOME.md).
 4. Review the Introduction, Topics and any legacy widgets in Layout. Move any links you still need into Pages or Menu. Shorten a saved Introduction if you want the compact homepage.
 5. In **Theme → Customize → Advanced**, check colors and **Post and page font**. Saved settings may retain an old size; choose 24px if needed. Reading width and pastel defaults remain documented in [CUSTOMIZATION.md](CUSTOMIZATION.md).

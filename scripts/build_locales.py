@@ -11,7 +11,7 @@ TRANSLATIONS = {
     "Próximo artigo": "Next article",
     "min de leitura": "min read",
     "Atualizado em": "Updated on",
-    "Copiar código": "Copy code",
+    "data-copy='Copiar'": "data-copy='Copy'",
     "Copiado": "Copied",
     "Selecione e copie o código manualmente.": "Select and copy the code manually.",
     "Formulário de contato": "Contact form",

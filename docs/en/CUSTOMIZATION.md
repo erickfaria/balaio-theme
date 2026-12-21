@@ -8,8 +8,8 @@
 - **Opening text:** Introduction gadget in Layout (Apresentação in Portuguese). Keep one `h1`; if removing the gadget, keep a single descriptive home H1 elsewhere.
 - **Pages:** choose links and order in Layout. [Navigation setup](PAGES.md).
 - **Menu:** add extra label or external links; avoid duplicating Home.
-- **Topics:** in the reference-content candidate, select labels in the native header gadget; manual Menu links remain available.
-- **Guides and projects:** select a few lasting home links; the strip disappears when empty. [Candidate guide](REFERENCE.md).
+- **Topics:** select labels in the native header gadget; manual Menu links remain available.
+- **Guides and projects:** select a few lasting home links; the strip disappears when empty. [Reference guide](REFERENCE.md).
 - **Sidebar:** removed in the development layout; search remains in the header.
 
 ## Opening cards
@@ -20,7 +20,7 @@ With fewer than two posts, cards show only the available entries. Without a thum
 
 ## Native color and font controls
 
-Version v0.3.0-rc.1 includes controls under **Theme → Customize → Advanced** using [Blogger's documented color/font variables](https://support.google.com/blogger/answer/46871?hl=en). Import the updated XML in a test blog first. These controls still need confirmation in the live Designer. They are absent from the previous stable v0.1.0.
+Version v0.3.0 includes controls under **Theme → Customize → Advanced** using [Blogger's documented color/font variables](https://support.google.com/blogger/answer/46871?hl=en). Import the updated XML in a test blog first. These controls still need confirmation in the live Designer. They are absent from the previous stable v0.1.0.
 
 The controls cover page background, main and secondary text, links/buttons, dividers, green and sand pastel surfaces, interface font and post/page font. Choose pale backgrounds and dark text. The default palette passes a 4.5:1 contrast check for normal text on its three reading and card surfaces. Custom colors need a new contrast check.
 
@@ -68,7 +68,7 @@ The magnifier stays beside the title at every width. Tap/click it or use Enter/S
 
 ## Optional reading features
 
-- Change `<b:with var='showThumbnails' value='true'>` to `false` in the card include to omit listing images and their use in related links. Article images and native sharing remain intact.
+- Change `<b:with var='showThumbnails' value='true'>` to `false` in the card include to hide thumbnails in the two home highlights, label, archive and search results. **More to read** and **Related reading** always use text links, even after pagination. Article images and native sharing remain intact.
 - Remove just the `max-image-preview:large` meta tag to inherit the default preview size. Keep `all-head-content`. [Discover](DISCOVER.md)
 - Remove the `relatedPosts` include call to keep only the native topic link. Remove the `readingTools` call to disable the estimate, displayed update and code controls. Keep the named definitions for easy restoration.
 - [Editorial classes](EDITORIAL.md) are opt-in. [Accessibility](ACCESSIBILITY.md) covers colors, keyboard and zoom.

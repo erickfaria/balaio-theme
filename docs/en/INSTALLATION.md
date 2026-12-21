@@ -4,7 +4,7 @@
 
 ## Before installation
 
-Use the v0.3.0-rc.1 candidate XML. Select your language and back up your current theme. A fresh import is pending, so check the new template in a separate test blog. [Release files and upgrade steps](RELEASE.md).
+Use the v0.3.0 XML. Select your language and back up your current theme. First try the new template in a separate test blog. [Release files and upgrade steps](RELEASE.md).
 
 ## Steps
 
@@ -55,7 +55,7 @@ The top navigation now includes **Pages** (`PageList1`), enabled on mobile. Publ
 
 ## Restore failure
 
-Local checks do not run Blogger’s compiler or widget migration. rc.6 recovers the complete rc.3 widget bodies; the legacy sidebar section is reserved for Layout. Back up before installation. If Restore fails or produces a blank page, try **Theme → Edit HTML** with the entire XML and record the editor’s exact message. Check that the file begins with `<?xml` and identifies `0.3.0-rc.1` in `balaio-version` metadata. Inspect the public URL outside the editor preview. Do not edit or reimport blog content to fix a presentation failure.
+Local checks do not run Blogger’s compiler or widget migration. rc.6 recovers the complete rc.3 widget bodies; the legacy sidebar section is reserved for Layout. Back up before installation. If Restore fails or produces a blank page, try **Theme → Edit HTML** with the entire XML and record the editor’s exact message. Check that the file begins with `<?xml` and identifies `0.3.0` in `balaio-version` metadata. Inspect the public URL outside the editor preview. Do not edit or reimport blog content to fix a presentation failure.
 
 ## Contact form
 

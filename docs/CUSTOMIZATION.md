@@ -8,8 +8,8 @@
 - **Abertura:** gadget **Apresentação** no Layout. Edite o texto, preservando uma única tag `<h1>`. Se remover o gadget, mantenha um único H1 descritivo na home.
 - **Páginas:** escolha os links e a ordem em Layout. [Configuração da navegação](PAGES.md).
 - **Menu:** adicione links extras de marcadores ou sites externos; evite duplicar Início.
-- **Assuntos:** na candidata de conteúdo de referência, selecione marcadores no gadget nativo do cabeçalho; links manuais continuam possíveis no Menu.
-- **Guias e projetos:** selecione poucos links duradouros no gadget da home; a faixa some quando estiver vazia. [Guia da candidata](REFERENCE.md).
+- **Assuntos:** selecione marcadores no gadget nativo do cabeçalho; links manuais continuam possíveis no Menu.
+- **Guias e projetos:** selecione poucos links duradouros no gadget da home; a faixa some quando estiver vazia. [Guia de referência](REFERENCE.md).
 - **Lateral:** removida no layout em desenvolvimento; a busca permanece no cabeçalho.
 
 ## Cards de abertura
@@ -20,7 +20,7 @@ Se houver menos de dois posts, os cards exibem somente os disponíveis. Posts se
 
 ## Controles nativos de cores e fontes
 
-A v0.3.0-rc.1 inclui controles em **Tema → Personalizar → Avançado**, usando [variáveis de cor e fonte documentadas pelo Blogger](https://support.google.com/blogger/answer/46871?hl=en). Importe o XML atualizado primeiro em um blog de teste. Estes controles ainda precisam de confirmação no Designer publicado. Eles não existem na v0.1.0 estável anterior.
+A v0.3.0 inclui controles em **Tema → Personalizar → Avançado**, usando [variáveis de cor e fonte documentadas pelo Blogger](https://support.google.com/blogger/answer/46871?hl=en). Importe o XML atualizado primeiro em um blog de teste. Estes controles ainda precisam de confirmação no Designer publicado. Eles não existem na v0.1.0 estável anterior.
 
 Os controles abrangem fundo da página, textos principal e secundário, links/botões, divisórias, superfícies pastel verde e areia, fonte da interface e fonte de posts/páginas. Escolha fundos claros e texto escuro. A paleta padrão passa na verificação de contraste mínimo de 4,5:1 para texto comum sobre as três superfícies de leitura/cards. Cores personalizadas precisam de nova conferência de contraste.
 
@@ -70,7 +70,7 @@ A lupa fica ao lado do título em todas as larguras. Toque/clique nela ou use En
 
 ## Recursos opcionais de leitura
 
-- Em `<b:with var='showThumbnails' value='true'>`, troque `true` por `false` no bloco card para retirar as imagens das listas e dos relacionados. Imagens do artigo e compartilhamento nativo permanecem.
+- Em `<b:with var='showThumbnails' value='true'>`, troque `true` por `false` no bloco card para ocultar miniaturas nos dois destaques da página inicial, nos marcadores, nos arquivos e na busca. **Mais leituras** e **Leituras relacionadas** usam apenas texto, inclusive após a paginação. Imagens do artigo e compartilhamento nativo permanecem.
 - Remova apenas a meta tag `max-image-preview:large` para herdar o tamanho padrão de prévia. Mantenha `all-head-content`. [Discover](DISCOVER.md)
 - Remova a chamada ao include `relatedPosts` para manter só o link nativo do assunto. Remova a chamada `readingTools` para desligar estimativa, exibição da atualização e controles de código. Guarde as definições para facilitar a restauração.
 - As [classes editoriais](EDITORIAL.md) são opcionais. [Acessibilidade](ACCESSIBILITY.md) cobre cores, teclado e zoom.

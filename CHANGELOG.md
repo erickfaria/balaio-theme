@@ -1,5 +1,19 @@
 # Changelog / Histórico
 
+## 0.3.0 — 2026-12-21
+
+[Upgrade and rollback](docs/en/RELEASE.md) · [Atualização e reversão](docs/RELEASE.md)
+
+- Ship the rc.1 reading tools, technical writing components, social previews and navigation in both languages. Keep native Blogger widgets and conditional Analytics.
+- Use CSS chevrons on disclosures, preserve the search magnifier and shorten the code action to **Copy**.
+- Keep **More to read** and **Related reading** text-only, including paginated entries. Keep optional thumbnails for highlights, search, labels and archives.
+- Test these interactions in Chromium and verify the install archive before attaching release files.
+
+- Publica nos dois idiomas os recursos de leitura, escrita técnica, compartilhamento e navegação da rc.1. Mantém os gadgets nativos e o Analytics condicional do Blogger.
+- Usa chevrons em CSS nos controles expansíveis, preserva a lupa da busca e simplifica o botão para **Copiar**.
+- Exibe **Mais leituras** e **Leituras relacionadas** sem miniaturas, inclusive na paginação. Mantém imagens opcionais nos destaques, na busca, nos marcadores e nos arquivos.
+- Testa as interações no Chromium e confere o pacote antes de anexar os arquivos à versão.
+
 ## 0.3.0-rc.1 — 2026-12-20
 
 Test candidate. [Upgrade and rollback](docs/en/RELEASE.md) · [Validation and open checks](docs/en/VALIDATION.md)

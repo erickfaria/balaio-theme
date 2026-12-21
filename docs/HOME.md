@@ -18,7 +18,7 @@ A rc.3 foi confirmada pelo proprietário e observada funcionando no blog em 11/1
 
 1. Os posts recebidos inicialmente aparecem em HTML: dois cards e, quando disponíveis, as entradas seguintes na lista.
 2. O gadget Blog1 inclui o script só na home com posts abaixo da meta, link para posts antigos e limite de páginas maior que zero. Ele espera o HTML inicial e usa um período ocioso quando disponível. As requisições usam prioridade baixa e pedem a quantidade restante.
-3. O tema reconstrói texto, autoria, data, marcadores e miniaturas somente das entradas recebidas em `Blog1`. Permalinks já visíveis não são repetidos. Scripts, estilos e eventos do HTML recebido não são inseridos na página.
+3. O tema reconstrói texto, autoria, data e marcadores somente das entradas recebidas em `Blog1`. Permalinks já visíveis não são repetidos. Scripts, estilos e eventos do HTML recebido não são inseridos na página.
 4. Cada página é mostrada por completo antes de atualizar o link de publicações anteriores. A meta não corta uma página pela metade, evitando saltar posts; uma resposta maior pode ultrapassar dez entradas.
 5. O carregamento para ao atingir a meta, após quatro páginas adicionais, numa falha, num ciclo sem novidades ou no fim do arquivo. Cada requisição tem timeout de oito segundos. O link nativo continua disponível no primeiro trecho ainda não mostrado; desaparece quando o fim do arquivo foi confirmado.
 
@@ -35,6 +35,6 @@ Valores maiores podem aumentar o tráfego. Ao atualizar um tema personalizado, t
 
 ## Conferir após importar
 
-Confira dois destaques, a lista abaixo, ausência de posts repetidos e o destino de **Publicações anteriores**. Abra um post da lista, uma busca e uma página fixa. Teste também uma rede lenta ou JavaScript desligado. Se só houver dois posts, confirme a versão publicada e confira se o link nativo seguinte funciona. Em uma instalação antiga da rc.2, importe o XML completo da candidata atual; aumentar a quantidade de posts não corrige o erro de sintaxe. O console do navegador não deve apresentar `Unexpected token '<'` no script do tema.
+Confira dois destaques, a lista abaixo, ausência de posts repetidos e o destino de **Publicações anteriores**. Abra um post da lista, uma busca e uma página fixa. Teste também uma rede lenta ou JavaScript desligado. Se só houver dois posts, confirme a versão publicada e confira se o link nativo seguinte funciona. Em uma instalação antiga da rc.2, importe o XML completo atual; aumentar a quantidade de posts não corrige o erro de sintaxe. O console do navegador não deve apresentar `Unexpected token '<'` no script do tema.
 
 Os artigos e links nativos continuam acessíveis aos rastreadores. A continuação por JavaScript é um complemento para leitores; sua execução por mecanismos de busca não é garantida. [SEO e rastreadores](SEO.md) · [Validação e limitações](VALIDATION.md) · [Instalação](INSTALLATION.md).
