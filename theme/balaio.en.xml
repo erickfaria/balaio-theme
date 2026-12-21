@@ -3,7 +3,7 @@
 <html xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr' b:version='2' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale'>
   <head>
     <meta charset='UTF-8'/>
-    <meta content='0.3.0' name='balaio-version'/>
+    <meta content='0.3.1-rc.1' name='balaio-version'/>
     <meta content='width=device-width, initial-scale=1' name='viewport'/>
     <title><b:if cond='(data:blog.pageType == "item" or data:blog.pageType == "static_page") and data:blog.pageName and data:blog.title'><data:blog.pageName/> | <data:blog.title/><b:else/><data:blog.pageTitle/></b:if></title>
     <b:include data='blog' name='all-head-content'/>
@@ -35,7 +35,7 @@
     <!-- Pin Newsreader's optical size to 24 to request a smaller variable-weight font. -->
     <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400..750&amp;family=Newsreader:opsz,wght@24,400..700&amp;display=swap' rel='stylesheet'/>
     <b:skin><![CDATA[
-/* Balaio v0.3.0 — original code, MIT. Inter e Newsreader: SIL OFL 1.1.
+/* Balaio v0.3.1-rc.1 — original code, MIT. Inter e Newsreader: SIL OFL 1.1.
    Edit the variables below to customize your blog identity. */
 /* Blogger Designer controls.
 <Variable name="papercolor" description="Page background" type="color" default="#fffefb" value="#fffefb"/>
@@ -1336,7 +1336,12 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
                 <b:if cond='data:blog.pageType == "item"'>
                   <b:if cond='data:post.author'>
                     <span class='byline' itemprop='author' itemscope='itemscope' itemtype='https://schema.org/Person'>
-                      <b:if cond='data:post.authorPhoto.url'><img alt='' class='byline-photo' decoding='async' expr:src='data:post.authorPhoto.url' height='32' itemprop='image' loading='lazy' referrerpolicy='no-referrer' width='32'/></b:if>
+                      <b:if cond='data:post.authorPhoto.url'>
+                        <!-- Request two source pixels per CSS pixel when Blogger can resize the photo. -->
+                        <b:with var='avatar' value='resizeImage(data:post.authorPhoto.url, 64)'>
+                          <img alt='' class='byline-photo' decoding='async' expr:src='data:avatar ? data:avatar : data:post.authorPhoto.url' height='32' itemprop='image' loading='lazy' referrerpolicy='no-referrer' width='32'/>
+                        </b:with>
+                      </b:if>
                       <span>Written by <b:if cond='data:post.authorProfileUrl'><a expr:href='data:post.authorProfileUrl' itemprop='url' rel='author'><span itemprop='name'><data:post.author/></span></a><b:else/><span itemprop='name'><data:post.author/></span></b:if></span>
                     </span>
                   </b:if>
