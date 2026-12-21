@@ -288,15 +288,28 @@ body#layout .navigation .navbar {
   text-decoration:underline;
   text-underline-offset:4px;
 }
-.topic-menu summary {
+/* Native disclosure semantics, one chevron per summary, including nested details. */
+details:not(.search-disclosure) > summary {
   list-style:none;
   cursor:pointer;
 }
-.topic-menu summary::marker {
-  content:"";
-}
-.topic-menu summary::-webkit-details-marker {
+details:not(.search-disclosure) > summary::-webkit-details-marker {
   display:none;
+}
+details:not(.search-disclosure) > summary::before {
+  content:"";
+  display:inline-block;
+  flex:none;
+  width:.45em;
+  height:.45em;
+  border:solid currentColor;
+  border-width:0 2px 2px 0;
+  margin-inline:.15em .7em;
+  vertical-align:.12em;
+  transform:rotate(-45deg);
+}
+details[open]:not(.search-disclosure) > summary::before {
+  transform:rotate(45deg) translate(-.08em,-.08em);
 }
 .topic-menu summary:hover,.topic-menu[open] summary {
   text-decoration:underline;
@@ -546,7 +559,6 @@ body#layout .navigation .navbar {
   font-size:16px;
 }
 .related summary {
-  cursor:pointer;
   font-weight:600;
   padding-block:10px;
 }
@@ -611,9 +623,8 @@ body#layout .navigation .navbar {
   line-height:1.6;
 }
 .post-body :is(.guide-index,.post-toc) summary {
-  min-height:32px;
+  min-height:36px;
   font-weight:600;
-  cursor:pointer;
 }
 .post-body :is(.guide-index,.post-toc) :is(ol,ul) {
   margin:8px 0 0;
@@ -693,7 +704,6 @@ body#layout .navigation .navbar {
   line-height:1.65;
 }
 .post-body summary {
-  cursor:pointer;
   min-height:36px;
 }
 .post-body :target {
@@ -1423,7 +1433,7 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
             <b:includable id='readingTools'>
               <script id='reading-tools' type='text/javascript'
                       data-minutes='min de leitura' data-updated='Atualizado em'
-                      data-copy='Copiar código' data-ok='Copiado' data-error='Selecione e copie o código manualmente.'>//<![CDATA[
+                      data-copy='Copiar' data-ok='Copiado' data-error='Selecione e copie o código manualmente.'>//<![CDATA[
 (() => {
   'use strict';
   const script = document.currentScript;
