@@ -13,10 +13,24 @@ ORIGIN = 'https://example.test'
 LABEL = '<div id="Blog1">' + ''.join(
     f'<article class="post-card"><h2><a href="{url}" onclick="window.bad=1">{i}'
     '&lt;img src=x onerror=alert(1)&gt;</a></h2>'
-    '<img class="post-image" src="javascript:alert(1)"></article>'
+    '<img class="post-image" src="https://example.test/observation.svg"></article>'
     for i, url in enumerate(['/python.en.html?m=1', 'javascript:alert(1)', '//external.test',
                              '/one', '/one?m=1', '/two', '/three', '/four'])
 ) + '</div>'
+
+
+def check_chevron(page, selector):
+    """The keyboard should open a native summary and rotate only its own marker."""
+    summary = page.locator(selector)
+    marker = """s => {
+        const icon = getComputedStyle(s, '::before');
+        return [getComputedStyle(s).listStyleType, icon.content, icon.transform];
+    }"""
+    before = summary.evaluate(marker)
+    assert before[:2] == ['none', '""'] and before[2] != 'none', (selector, before)
+    summary.press('Enter')
+    assert summary.evaluate('s => s.parentElement.open')
+    assert summary.evaluate(marker)[2] != before[2], selector
 
 
 def exercise(browser, enabled):
@@ -57,8 +71,7 @@ def exercise(browser, enabled):
             if name == 'series':
                 assert page.locator('.collection-nav').count() == 1 and not page.locator('.related').count()
                 for selector in ('.post-toc summary', '.balaio-solution summary'):
-                    page.locator(selector).press('Enter')
-                    assert page.locator(selector).evaluate('s=>s.parentElement.open')
+                    check_chevron(page, selector)
             if name == 'plain':
                 assert not page.locator('article img,.post-image-link').count()
             if name == 'science' and enabled:
@@ -70,6 +83,7 @@ def exercise(browser, enabled):
                 assert page.locator('.code-tools button').count() == (9 if enabled else 0)
                 if enabled:
                     button = page.locator('.code-tools button').first
+                    assert button.inner_text() == ('Copy' if locale == 'en' else 'Copiar')
                     button.press('Enter')
                     assert page.evaluate('window.saved') == page.locator('pre code').first.text_content()
                     assert page.locator('[role=status]').first.inner_text() == ('Copied' if locale == 'en' else 'Copiado')
@@ -94,7 +108,7 @@ def exercise(browser, enabled):
                     assert box.evaluate('n=>n.scrollWidth>n.clientWidth && getComputedStyle(n).overflowX==="auto"')
     assert not requests
     page.goto(f'{ORIGIN}/python.en.html')
-    page.locator('.related summary').press('Enter')
+    check_chevron(page, '.related summary')
     assert page.locator('.related > a').is_visible()
     if enabled:
         page.locator('.related li').nth(2).wait_for()
@@ -114,11 +128,19 @@ def exercise(browser, enabled):
     assert not page.locator('.code-tools:visible,.related:visible').count()
     assert page.locator('pre').first.evaluate('n=>getComputedStyle(n).whiteSpace') == 'pre-wrap'
     page.emulate_media(media='screen')
+    page.goto(f'{ORIGIN}/index.html')
+    check_chevron(page, '.topic-menu summary')
+    assert page.locator('.search-disclosure summary').evaluate(
+        "s => getComputedStyle(s, '::before').content === 'none'")
+    assert page.locator('.opening-cards img').count() == 1
+    assert page.locator('#postlist .post-card').count() == 8
+    assert not page.locator('#postlist img').count()
     page.goto(f'{ORIGIN}/short-home.html')
     if enabled:
         page.locator('.post-card').nth(9).wait_for()
     assert page.locator('.post-card').count() == (10 if enabled else 2)
     assert page.locator('.pager a').is_visible()
+    assert not page.locator('#postlist img').count()
     if enabled and os.environ.get('AXE_CORE'):
         # Test-only injection. The shipped XML and the generated preview never load axe.
         axe = Path(os.environ['AXE_CORE']).read_text(encoding='utf-8')
