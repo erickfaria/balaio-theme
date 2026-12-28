@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 from urllib.parse import urlsplit
+import xml.etree.ElementTree as ET
 
 from playwright.sync_api import sync_playwright
 
@@ -160,10 +161,85 @@ def exercise(browser, enabled):
     context.close()
 
 
+def check_adsense(browser):
+    theme = ET.parse(PREVIEW.parent / 'theme/balaio.xml')
+    skin = theme.find('.//{http://www.google.com/2005/gml/b}skin')
+    code = theme.find(".//{http://www.w3.org/1999/xhtml}script[@id='balaio-adsense']").text
+    css = skin.text
+    paragraph = '<p>' + 'Palavras para testar uma passagem de texto. ' * 18 + '</p>'
+    article = '<article class="article"><div class="post-body" itemprop="articleBody">{}</div></article>'
+    card = '<article class="post-card">Post</article>'
+    home = '<div id="postlist">' + card * 4 + '</div>'
+    config = ('data-ad-label="Anúncios" data-publisher="ca-pub-0000000000000000" '
+              'data-home-slot="0000000001" data-start-slot="0000000002" '
+              'data-middle-slot="0000000003" data-end-slot="0000000004"')
+
+    context = browser.new_context(viewport={'width': 320, 'height': 800})
+    requests, errors = [], []
+    def serve(route):
+        if '/pagead/js/adsbygoogle.js?' in route.request.url:
+            requests.append(route.request.url)
+            route.fulfill(content_type='text/javascript', body='window.adLoaderRan = true;')
+        else:
+            route.abort()
+
+    context.route('**/*', serve)
+    page = context.new_page()
+    page.on('pageerror', lambda error: errors.append(str(error)))
+
+    def render(content, kind='article', options=config):
+        page.set_content(f'<style>{css}</style>{content}'
+                         f'<script {options} data-page="{kind}">{code}</script>')
+
+    render(article.format(paragraph * 8))
+    page.wait_for_function('window.adLoaderRan === true')
+    assert page.locator('.article > .balaio-ad').count() == 2
+    assert page.locator('.post-body > p + .balaio-ad + p').count() == 1
+    assert page.locator('.post-body > p').count() == 8
+    assert page.get_by_role('complementary', name='Anúncios').count() == 3
+    assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
+    for slot in page.locator('.balaio-ad').all():
+        slot.scroll_into_view_if_needed()
+    page.wait_for_function("document.querySelectorAll('.balaio-ad ins.adsbygoogle').length === 3")
+    assert len(requests) == 1
+    page.emulate_media(media='print')
+    assert not page.locator('.balaio-ad:visible').count()
+    page.emulate_media(media='screen')
+
+    # Use a fresh document for each case to clear the simulated Google loader.
+    context.route(ORIGIN + '/ads-test', lambda route: route.fulfill(
+        content_type='text/html', body='<!doctype html><title>AdSense fixture</title>'))
+    for content, kind, options, count in (
+        (article.format(paragraph * 2), 'article', config, 1),
+        (article.format(paragraph), 'article', config, 0),
+        (article.format('<div>' + paragraph * 8 + '</div>'), 'article', config, 2),
+        (article.format(paragraph * 8 + '<span class="balaio-no-ads"></span>'), 'article', config, 0),
+        (article.format(paragraph * 8), 'article', config.replace('ca-pub-0000000000000000', ''), 0),
+        (article.format(paragraph * 8), 'static', config, 0),
+        (article.format(paragraph * 8) + '<ins class="adsbygoogle"></ins>', 'article', config, 0),
+        (home, 'home', config, 1),
+        (home.replace(card * 4, card * 3), 'home', config, 0),
+    ):
+        page.goto(ORIGIN + '/ads-test')
+        render(content, kind, options)
+        assert page.locator('.balaio-ad').count() == count, (kind, count)
+        if kind == 'home' and count:
+            assert page.locator('#postlist > .post-card:nth-child(3) + .balaio-ad + .post-card').count() == 1
+
+    page.goto(ORIGIN + '/ads-test')
+    render('<div id="postlist"></div><script id="home-continuation"></script>', 'home')
+    page.locator('#postlist').evaluate('(list, markup) => list.insertAdjacentHTML("beforeend", markup)', card * 5)
+    assert page.locator('#postlist > .post-card:nth-child(3) + .balaio-ad + .post-card').count() == 1
+    assert not errors, errors
+    context.close()
+    print('AdSense: placement, short posts, opt-out, one loader and continuation passed with a mocked provider.')
+
+
 if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'))
         for enabled in (False, True):
             exercise(browser, enabled)
         print(f'Chromium {browser.version}: {len(CASES) * len(WIDTHS) * 4} reading cases passed.')
+        check_adsense(browser)
         browser.close()

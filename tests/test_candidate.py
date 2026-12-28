@@ -81,6 +81,18 @@ class CandidateTests(unittest.TestCase):
             self.assertIsNotNone(block.find('.//' + B + "if[@cond='data:post.labels']/" +
                                             B + "include[@name='relatedPosts']"))
 
+    def test_adsense_stays_opt_in_and_outside_native_metadata(self):
+        for root in self.themes():
+            scopes = {node.get('var'): node for node in root.iter(B + 'with')}
+            options = ['adsensePublisher', 'adsenseHomeSlot', 'adsenseStartSlot',
+                       'adsenseMiddleSlot', 'adsenseEndSlot']
+            for name in options:
+                self.assertEqual(scopes[name].get('value'), '""')
+            condition = scopes['adsenseEndSlot'].find(B + 'if')
+            self.assertIn('not data:blog.isPrivateBlog', condition.get('cond'))
+            self.assertNotIn('static_page', condition.get('cond'))
+            self.assertEqual(condition.find(H + 'script').get('id'), 'balaio-adsense')
+
     @unittest.skipUnless(shutil.which('node'), 'Requires Node for JavaScript syntax')
     def test_scripts_survive_both_cdata_serializations(self):
         for path in (ROOT / 'theme').glob('*.xml'):

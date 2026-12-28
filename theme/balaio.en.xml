@@ -3,7 +3,7 @@
 <html xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr' b:version='2' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale'>
   <head>
     <meta charset='UTF-8'/>
-    <meta content='0.3.1-rc.1' name='balaio-version'/>
+    <meta content='0.4.0' name='balaio-version'/>
     <meta content='width=device-width, initial-scale=1' name='viewport'/>
     <title><b:if cond='(data:blog.pageType == "item" or data:blog.pageType == "static_page") and data:blog.pageName and data:blog.title'><data:blog.pageName/> | <data:blog.title/><b:else/><data:blog.pageTitle/></b:if></title>
     <b:include data='blog' name='all-head-content'/>
@@ -35,7 +35,7 @@
     <!-- Pin Newsreader's optical size to 24 to request a smaller variable-weight font. -->
     <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400..750&amp;family=Newsreader:opsz,wght@24,400..700&amp;display=swap' rel='stylesheet'/>
     <b:skin><![CDATA[
-/* Balaio v0.3.1-rc.1 — original code, MIT. Inter e Newsreader: SIL OFL 1.1.
+/* Balaio v0.4.0 — original code, MIT. Inter e Newsreader: SIL OFL 1.1.
    Edit the variables below to customize your blog identity. */
 /* Blogger Designer controls.
 <Variable name="papercolor" description="Page background" type="color" default="#fffefb" value="#fffefb"/>
@@ -1033,8 +1033,23 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
     scroll-behavior:auto!important;
   }
 }
+/* Keep responsive ads separate from article typography and reserve space before they load. */
+.balaio-ad {
+  box-sizing:border-box;
+  min-width:0;
+  min-height:280px;
+  margin:1.75rem 0;
+}
+.balaio-ad-label {
+  border-top:1px solid var(--line);
+  padding:.4rem 0 .65rem;
+  color:var(--muted);
+  font:var(--interface-font);
+  font-size:.8125rem;
+  text-align:center;
+}
 @media print {
-  .masthead,.site-footer,.pager,.comments,.skip,.code-tools,.related,.collection-nav {
+  .masthead,.site-footer,.pager,.comments,.skip,.code-tools,.related,.collection-nav,.balaio-ad {
     display:none!important;
   }
   .post-body pre {
@@ -1638,6 +1653,127 @@ body:not(#layout) :is(#sidebar,.widget.BlogSearch,.widget.BlogArchive,.widget.Fe
       </b:section>
     </main>
     <footer class='site-footer wrap'><a href='https://www.blogger.com/go/report-abuse' rel='nofollow'>Report abuse</a></footer>
+    <!-- AdSense configuration. Use IDs from your own responsive display ad units.
+         Leave the publisher or an individual slot empty to keep it disabled. -->
+    <b:with value='""' var='adsensePublisher'>
+      <b:with value='""' var='adsenseHomeSlot'>
+        <b:with value='""' var='adsenseStartSlot'>
+          <b:with value='""' var='adsenseMiddleSlot'>
+            <b:with value='""' var='adsenseEndSlot'>
+              <b:if cond='data:adsensePublisher and not data:blog.isPrivateBlog and (data:blog.pageType == "item" or data:blog.url == data:blog.homepageUrl)'>
+                <script id='balaio-adsense' type='text/javascript' data-ad-label='Advertisements'
+                    expr:data-publisher='data:adsensePublisher' expr:data-home-slot='data:adsenseHomeSlot'
+                    expr:data-start-slot='data:adsenseStartSlot' expr:data-middle-slot='data:adsenseMiddleSlot'
+                    expr:data-end-slot='data:adsenseEndSlot'
+                    expr:data-page='data:blog.pageType == "item" ? "article" : "home"'>//<![CDATA[
+(() => {
+  'use strict';
+  const config = document.currentScript.dataset;
+  const loaderURL = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
+  if (!/^ca-pub-[0-9]{16}$/.test(config.publisher) ||
+      document.querySelector('ins.adsbygoogle, script[src*="/pagead/js/adsbygoogle.js"]')) return;
+
+  const placements = [];
+  let loader;
+  let failed = false;
+
+  function request(wrapper) {
+    wrapper.querySelector('ins').className = 'adsbygoogle';
+    if (!loader) {
+      loader = document.createElement('script');
+      loader.async = true;
+      loader.crossOrigin = 'anonymous';
+      loader.src = loaderURL + '?client=' + config.publisher;
+      loader.addEventListener('error', () => {
+        failed = true;
+        for (const placement of placements) placement.remove();
+        visibility?.disconnect();
+      });
+      document.head.append(loader);
+    }
+    (window.adsbygoogle = window.adsbygoogle || []).push({});
+  }
+
+  const visibility = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || failed) continue;
+      visibility.unobserve(entry.target);
+      request(entry.target);
+    }
+  }, {rootMargin: '400px 0px'}) : null;
+
+  function place(slot, anchor, position) {
+    if (failed || !/^[0-9]{10}$/.test(slot)) return;
+    const wrapper = document.createElement('aside');
+    wrapper.className = 'balaio-ad';
+    wrapper.setAttribute('aria-label', config.adLabel);
+    const label = document.createElement('div');
+    label.className = 'balaio-ad-label';
+    label.textContent = config.adLabel;
+    label.setAttribute('aria-hidden', 'true');
+    const unit = document.createElement('ins');
+    unit.style.display = 'block';
+    unit.dataset.adClient = config.publisher;
+    unit.dataset.adSlot = slot;
+    unit.dataset.adFormat = 'auto';
+    unit.dataset.fullWidthResponsive = 'true';
+    wrapper.append(label, unit);
+    anchor.insertAdjacentElement(position, wrapper);
+    placements.push(wrapper);
+    if (visibility) visibility.observe(wrapper);
+    else request(wrapper);
+  }
+
+  if (config.page === 'home') {
+    const list = document.getElementById('postlist');
+    if (!list || !/^[0-9]{10}$/.test(config.homeSlot)) return;
+    const afterFifthPost = () => {
+      // The first two posts are in a separate highlights container.
+      const cards = list.querySelectorAll(':scope > .post-card');
+      if (cards.length < 4) return false;
+      place(config.homeSlot, cards[2], 'afterend');
+      return true;
+    };
+    if (!afterFifthPost() && document.getElementById('home-continuation')) {
+      const continuation = new MutationObserver(() => {
+        if (afterFifthPost() || !list.hasAttribute('aria-busy')) continuation.disconnect();
+      });
+      continuation.observe(list, {childList: true, attributes: true, attributeFilter: ['aria-busy']});
+    }
+    return;
+  }
+
+  if (config.page !== 'article') return;
+  const body = document.querySelector('.article [itemprop="articleBody"]');
+  if (!body || body.querySelector('.balaio-no-ads, .adsbygoogle')) return;
+  // Count prose only. Tables, code, callouts and navigation do not justify an extra ad.
+  const paragraphs = [...body.querySelectorAll('p')].filter(p =>
+    !p.closest('aside, blockquote, nav, details, figure, table, pre, [hidden]'));
+  const wordCount = paragraphs.reduce((sum, p) => sum + (p.textContent.match(/\S+/g) || []).length, 0);
+  if (wordCount < 180) return;
+  place(config.endSlot, body, 'afterend');
+  if (wordCount < 400) return;
+  place(config.startSlot, body, 'beforebegin');
+  if (wordCount < 700) return;
+
+  // Use a boundary between adjacent prose paragraphs and leave at least three on each side.
+  const plain = [...body.children].filter(p => p.tagName === 'P' && !p.hidden &&
+    p.textContent.trim().length >= 60 && !p.querySelector('img, svg, video, iframe, button, input'));
+  const midpoint = plain.length / 2;
+  let cut = -1;
+  for (let i = 2; i < plain.length - 3; i++) {
+    if (plain[i].nextElementSibling !== plain[i + 1]) continue;
+    if (cut === -1 || Math.abs(i + 1 - midpoint) < Math.abs(cut + 1 - midpoint)) cut = i;
+  }
+  if (cut !== -1) place(config.middleSlot, plain[cut], 'afterend');
+})();
+                //]]></script>
+              </b:if>
+            </b:with>
+          </b:with>
+        </b:with>
+      </b:with>
+    </b:with>
     <b:if cond='data:blog.analyticsAccountNumber'>
       <b:include data='blog' name='google-analytics'/>
     </b:if>
