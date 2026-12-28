@@ -1,5 +1,10 @@
 # Changelog / Histórico
 
+## 0.4.0
+
+- Add opt-in, responsive AdSense placements on the homepage and at the start, middle and end of eligible articles. Include publisher and slot settings, an ad label and a per-article opt-out. Retain the smaller author photo from the 0.3.1 candidate.
+- Adiciona posições responsivas opcionais para AdSense na home e no início, no meio e no fim de artigos elegíveis. Inclui configuração dos blocos, rótulo e opção de desativar por post. Mantém a foto de autor menor da candidata 0.3.1.
+
 ## 0.3.0 — 2026-12-21
 
 [Upgrade and rollback](docs/en/RELEASE.md) · [Atualização e reversão](docs/RELEASE.md)

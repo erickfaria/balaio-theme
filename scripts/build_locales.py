@@ -5,6 +5,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 TRANSLATIONS = {
+    "data-ad-label='Anúncios'": "data-ad-label='Advertisements'",
     "Leituras relacionadas": "Related reading",
     "Mais sobre": "More about",
     "Artigo anterior": "Previous article",

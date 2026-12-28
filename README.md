@@ -1,6 +1,6 @@
 # Balaio — Free minimal Blogger theme
 
-> **[Stable release v0.3.0](https://github.com/erickfaria/balaio-theme/releases/tag/v0.3.0)** · [Validation record](docs/en/VALIDATION.md) · [Upgrade and rollback](docs/en/RELEASE.md)
+> **[Stable release v0.4.0](https://github.com/erickfaria/balaio-theme/releases/tag/v0.4.0)** · [Validation record](docs/en/VALIDATION.md) · [Upgrade and rollback](docs/en/RELEASE.md)
 
 **[English](README.md) · [Português brasileiro](README.pt-BR.md)**
 
@@ -8,11 +8,11 @@ See Balaio in use on **[Balaio Científico](https://www.balaiocientifico.com/)**
 
 A **free Blogger XML template**: minimal, responsive, open source and easy to customize. Original editorial design with pastel green and sand, readable typography and a technical SEO foundation for personal blogs and science communication.
 
-[Discover and covers](docs/en/DISCOVER.md) · [SVG, code and editorial components](docs/en/EDITORIAL.md) · [Accessibility](docs/en/ACCESSIBILITY.md) · [SEO and Blogger limits](docs/en/SEO.md)
+[Discover and covers](docs/en/DISCOVER.md) · [SVG, code and editorial components](docs/en/EDITORIAL.md) · [Accessibility](docs/en/ACCESSIBILITY.md) · [SEO and Blogger limits](docs/en/SEO.md) · [Optional AdSense](docs/en/ADSENSE.md)
 
 **MIT licensed.** Use, modify and redistribute it, including for commercial projects. Keep the copyright and license notices with copies or substantial portions of the code. No visible site credit or paid permission is required by MIT. The software is provided without warranty. [Read the license](LICENSE) · [MIT explained by OSI](https://opensource.org/license/mit).
 
-> [Portuguese XML](https://raw.githubusercontent.com/erickfaria/balaio-theme/v0.3.0/theme/balaio.xml) · [English XML](https://raw.githubusercontent.com/erickfaria/balaio-theme/v0.3.0/theme/balaio.en.xml) · [Changelog](CHANGELOG.md)
+> [Portuguese XML](https://raw.githubusercontent.com/erickfaria/balaio-theme/v0.4.0/theme/balaio.xml) · [English XML](https://raw.githubusercontent.com/erickfaria/balaio-theme/v0.4.0/theme/balaio.en.xml) · [Changelog](CHANGELOG.md)
 >
 > [About Balaio Científico](https://www.balaiocientifico.com/p/sobre-o-balaio-cientifico.html) · [Previous candidate v0.3.0-rc.1](https://github.com/erickfaria/balaio-theme/releases/tag/v0.3.0-rc.1)
 
